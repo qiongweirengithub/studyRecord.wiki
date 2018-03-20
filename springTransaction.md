@@ -1,5 +1,10 @@
 # 总介绍:
 ## 特性: 原子性, 隔离性, 一致性, 持久性.
+## 事务必须知识:
+
+     事务是基于数据库链接的, 要想保证事务, 必须保证是同一个链接.
+     事务默认是自动提交的, 声明事务时, 需要关闭自动提交. 委托给具体实现PlateformTransactionManager接口的方法.
+     
 ## ![transactionStruct](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionStruct.png)
 ## ![interface](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionInterface.png)
 ## ![struct](https://github.com/qiongweirengithub/studyRecord/blob/master/Struct.png)
@@ -57,4 +62,4 @@
   
 
 [https://www.cnblogs.com/ysocean/p/7617620.html#_label0](收获链接)
-
+[https://www.cnblogs.com/xusir/p/3650522.html](收获链接)
