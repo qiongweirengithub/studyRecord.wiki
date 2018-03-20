@@ -2,9 +2,10 @@
 ## 特性: 原子性, 隔离性, 一致性, 持久性.
 ## 事务必须知识:
 
-     事务是基于数据库链接的, 要想保证事务, 必须保证是同一个链接.
+     事务是基于数据库链接Connection对象的, 要想保证事务, 必须保证是同一个链接.
      事务默认是自动提交的, 声明事务时, 需要关闭自动提交. 委托给具体实现PlateformTransactionManager接口的方法.
-     
+     对于事务一般会配置到数据库连接池上, 也就是说, 想要保证事务, 从连接池上获取的必须是同一个连接.
+## ![connection](https://github.com/qiongweirengithub/studyRecord/blob/master/ConnectionProperty.png)     
 ## ![transactionStruct](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionStruct.png)
 ## ![interface](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionInterface.png)
 ## ![struct](https://github.com/qiongweirengithub/studyRecord/blob/master/Struct.png)
