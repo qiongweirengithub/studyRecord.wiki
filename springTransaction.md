@@ -60,7 +60,19 @@
 
     @Transactional(propagation=Propagation.REQUIRED , isolation = Isolation.DEFAULT)
 
-  
+# 支持aspectj的事务:
+
+   ## springAOP事务
+      springAOP的事务是由代理(cglib动态代理 和 java动态代理)实现的,
+      cglib代理只能代理类的public, 并且类内部调用是不通过代理的. 
+
+   ## aspectj 优点: 
+      支持所有方法代理, 类内部调用同样满足事务特性.
+
+   ## 配置:
+      <tx:annotation-driven transaction-manager="b2bselfoperate_txmanager" mode="aspectj" />
+
+# 支持 aspectj 的其他配置方法: [http://bencmai.iteye.com/blog/393182](aspecj)
 
 [https://www.cnblogs.com/ysocean/p/7617620.html#_label0](收获链接)
 [https://www.cnblogs.com/xusir/p/3650522.html](收获链接)
