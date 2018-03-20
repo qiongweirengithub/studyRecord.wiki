@@ -14,6 +14,32 @@
      5. ISOLATION_REPEATBLE_READ : 一个事务期间可以重复读(可能导致幻读)
 
 # 传播行为: 见TransactionDefinition 定义
-     1. PROPEGATION_REQUIRED: 
+     1. PROPAGATION_REQUIRED: 有->加入, 无->新建
+     2. PROPAGATION_SUPPORTS: 有->加入, 无->非事务运行
+     3. PROPAGATION_MANDATORY: 有->加入, 无->异常
+     4. PROPAGATION_REQUIRES_NEW: 有->挂起旧的并新建, 无->新建
+     5. PROPAGATION_NOT_SUPPORTS: 有->挂起, 以非事务运行, 无->非事务运行
+     6. PROPAGATION_NEVER: 有->异常, 无->非事务运行
+     7. PROPAGATION_NESTED: 保存点机制
 
+# 回滚规则:
+     1. 默认: 运行时异常回滚, 检查型异常不会回滚,
+     2. 可以指定回滚规则, rollbackfor:{}
+
+# 编程式事务: TransactionTemplate
+     // todo pic
+     配置方法: 
+     <!-- 创建模板 -->
+
+    <bean id="transactionTemplate" class="org.springframework.transaction.support.TransactionTemplate">
+        <property name="transactionManager" ref="txManager"></property>
+    </bean>
+     
+    <!-- 配置事务管理器 ,管理器需要事务，事务从Connection获得，连接从连接池DataSource获得 -->
+    <bean id="txManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource"></property>
+    </bean>
+
+# 
+   
 
