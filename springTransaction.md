@@ -2,6 +2,7 @@
 ## 特性: 原子性, 隔离性, 一致性, 持久性.
 ## ![transactionStruct](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionStruct.png)
 ## ![interface](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionInterface.png)
+## ![struct](https://github.com/qiongweirengithub/studyRecord/blob/master/Struct.png)
 ## spring framework 对事物管理的抽象:
      1. spring 本身不处理事物, 只是为各个平台提供事物处理的接口, 见上图, 具体的事物处理由各个平台实现接口来保证事务性.
      2. TransactionDefinition: 定义事务的属性, 隔离, 传播, 超时, 回滚规则, 只读事务
@@ -27,7 +28,7 @@
      2. 可以指定回滚规则, rollbackfor:{}
 
 # 编程式事务: TransactionTemplate
-     // todo pic
+     ![struct](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionTemplate.png)
      配置方法: 
      <!-- 创建模板 -->
 
@@ -40,6 +41,20 @@
         <property name="dataSource" ref="dataSource"></property>
     </bean>
 
-# 
-   
+# 声明式事务(注解)
+    <bean id="txManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource"></property>
+    </bean>
+    <!-- 将管理器交予spring
+        * transaction-manager 配置事务管理器
+        * proxy-target-class
+            true ： 底层强制使用cglib 代理
+    -->
+    <tx:annotation-driven transaction-manager="txManager" proxy-target-class="true"/>
+
+    @Transactional(propagation=Propagation.REQUIRED , isolation = Isolation.DEFAULT)
+
+  
+
+[https://www.cnblogs.com/ysocean/p/7617620.html#_label0](收获链接)
 
