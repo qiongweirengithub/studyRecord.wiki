@@ -34,7 +34,8 @@
      2. 可以指定回滚规则, rollbackfor:{}
 
 # 编程式事务: TransactionTemplate
-     ![struct](https://github.com/qiongweirengithub/studyRecord/blob/master/Struct.png)
+##![struct](https://github.com/qiongweirengithub/studyRecord/blob/master/Struct.png)
+
      配置方法: 
      <!-- 创建模板 -->
 
