@@ -8,7 +8,7 @@
   web监控, 连接有效性监控, 连接管理与控制, 支持一些插件配置()
 
 # 常用的插件有： 
-  监控统计用的filter:stat日志用的filter:log4j防御sql注入的filter:wall
+  监控统计用的filter:stat, 日志用的filter:log4j, 防御sql注入的filter:wall
 
 # 基本的创建方法:
    datasource = new DruidDataSource();
@@ -23,7 +23,10 @@
    dataSource.setPoolPreparedStatements(false);   // for mysql 
 
 ## spring 注入方法
+   [https://segmentfault.com/a/1190000005642328](完整)
+
    [http://blog.csdn.net/hj7jay/article/details/51686418](配置详情)
+
    [https://www.cnblogs.com/wuyun-blog/p/5679073.html](配置讲解2)
 
    
