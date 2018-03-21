@@ -4,8 +4,8 @@
       1. 池化  2. 管理策略, 3. 避免泄露
    ## 常用连接池:
       1. dbcp, 2. cp30 3. Druid 4. proxool
-
-#  基本的创建方法:
+# Droid支持web监控
+##  基本的创建方法:
    datasource = new DruidDataSource();
    datasource.setDriverClassName("com.mysql.jdbc.Driver");
    dataSource.setUsername("root");
@@ -17,8 +17,8 @@
    dataSource.setFilters("stat");                 // 启用监控统计功能
    dataSource.setPoolPreparedStatements(false);   // for mysql 
 
-# spring 注入方法
+## spring 注入方法
    [http://blog.csdn.net/hj7jay/article/details/51686418](配置详情)
-以dbcp为例, 介绍简单的配置参数:
+
    
  
