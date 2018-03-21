@@ -4,8 +4,13 @@
       1. 池化  2. 管理策略, 3. 避免泄露
    ## 常用连接池:
       1. dbcp, 2. cp30 3. Druid 4. proxool
-# Droid支持web监控
-##  基本的创建方法:
+# Droid支持 : 
+  web监控, 连接有效性监控, 连接管理与控制, 支持一些插件配置()
+
+# 常用的插件有： 
+  监控统计用的filter:stat日志用的filter:log4j防御sql注入的filter:wall
+
+# 基本的创建方法:
    datasource = new DruidDataSource();
    datasource.setDriverClassName("com.mysql.jdbc.Driver");
    dataSource.setUsername("root");
@@ -19,6 +24,7 @@
 
 ## spring 注入方法
    [http://blog.csdn.net/hj7jay/article/details/51686418](配置详情)
+   [https://www.cnblogs.com/wuyun-blog/p/5679073.html](配置讲解2)
 
    
  
