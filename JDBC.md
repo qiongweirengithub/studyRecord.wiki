@@ -6,6 +6,8 @@
       1. dbcp, 2. cp30 3. Druid 4. proxool
 
 #  基本的创建方法:
+
+``
    datasource = new DruidDataSource();
    datasource.setDriverClassName("com.mysql.jdbc.Driver");
    dataSource.setUsername("root");
@@ -19,7 +21,7 @@
 
 # spring 注入方法
     ##配置文件
-    `url: jdbc:mysql:// localhost :3306/ newm
+`   url: jdbc:mysql:// localhost :3306/ newm
     driverClassName: com.mysql.jdbc.Driver
     username: root
     password: root
@@ -38,9 +40,10 @@
     maxOpenPreparedStatements: 20
     removeAbandoned: true
     removeAbandonedTimeout: 1800
-    logAbandoned: true`
+    logAbandoned: true
+`
     ## 配置详情
-    `<!-- 阿里 druid 数据库连接池 -->
+`   <!-- 阿里 druid 数据库连接池 -->
     < bean id = "dataSource" class = "com.alibaba.druid.pool.DruidDataSource"destroy-method = "close" >  
          <!-- 数据库基本信息配置 -->
          < property name = "url" value = "${url}" />    <!-- 之所以不配置driverClassName, 可根据url自动适配, 也可以显示配置 -->    
@@ -71,7 +74,8 @@
          < property name = "removeAbandonedTimeout" value ="${removeAbandonedTimeout}" />
          <!-- 关闭 abanded 连接时输出错误日志 -->   
          < property name = "logAbandoned" value = "${logAbandoned}" />
-    </ bean >`
+    </ bean >
+`
      
 
 以dbcp为例, 介绍简单的配置参数:
