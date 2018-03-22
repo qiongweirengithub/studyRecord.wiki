@@ -28,7 +28,8 @@
 常用疑问: 
    500 internal error :  缓冲区慢 && temp文件没有写权限.
 ![nginx500](https://github.com/qiongweirengithub/studyRecord/blob/master/nginxUploadBufferError.png)
-   413 entity too large : 请求体过大.
+   
+413 entity too large : 请求体过大.
 ![nginx413](https://github.com/qiongweirengithub/studyRecord/blob/master/nginxUploadBufferError2.png)
 
   
