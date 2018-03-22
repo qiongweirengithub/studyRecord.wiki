@@ -10,11 +10,9 @@
  
   client_header_buffer_size: 请求头缓存
 
-  client_body_temp_path:   临时文件地址, 当上传请求大于上述的 buffer 时, 才会将文件写入 client_body_temp_path 指定的路径中.
-                           需要注意指定路径的权限
+  client_body_temp_path:   临时文件地址, 当上传请求大于上述的 buffer 时, 才会将文件写入 client_body_temp_path 指定的路径中.需要注意指定路径的权限
 
-  client_max_body_size:    限制能处理的请求的大小, 默认值1m, 如果超过这个大小, nginx会返回 HTTP 413(Request entity too large)
-                           该指令在nginx的 server, location中.
+  client_max_body_size:    限制能处理的请求的大小, 默认值1m, 如果超过这个大小, nginx会返回 HTTP 413(Request entity too large) 该指令在nginx的 server, location中.
 
 
   client_body_in_file_only : 用来禁用nginx缓存区, 并将请求体放入temp文件,
@@ -25,12 +23,12 @@
   client_body_in_single_buffer: 所有请求放入单个的缓存区.
 
 
-常用疑问: 
-   500 internal error :  缓冲区慢 && temp文件没有写权限.
+#常用疑问: 
+  ## 500 internal error :  缓冲区慢 && temp文件没有写权限.
 
 ![nginx500](https://github.com/qiongweirengithub/studyRecord/blob/master/nginxUploadBufferError.png)
    
-413 entity too large : 请求体过大.
+## 413 entity too large : 请求体过大.
 
 ![nginx413](https://github.com/qiongweirengithub/studyRecord/blob/master/nginxUploadBufferError2.png)
 
