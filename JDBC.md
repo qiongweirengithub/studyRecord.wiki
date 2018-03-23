@@ -1,5 +1,12 @@
 # 数据库连接关键词: 
      Connection对象, Statement对象, PreparedStatement对象
+     如何通过Driver获取数据库链接, 
+        Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/test","root", "");  
+        PreparedStatement ps= con.prepareStatement("select * from orderitem o where o.itemid >?");  
+        // 设置参数,参数索引位置是从1开始（Hibernate参数索引位置是从0开始）  
+        ps.setInt(1, 10);//过滤itemid大于10的记录  
+        ResultSet rs = ps.executeQuery();  
+
 
 # JdbcTemplate:
    提供的常用方法: query(string), update(), execute(), batchUpdate(), 
