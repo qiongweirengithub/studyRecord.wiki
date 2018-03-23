@@ -9,13 +9,15 @@
 
 
 # JdbcTemplate:
+   封装上面的数据库连接执行过程, 与Datesource关联, 
+
    提供的常用方法: query(string), update(), execute(), batchUpdate(), 
 
-   用法: String sql = "UPDATE employees SET last_name = ? WHERE id = ?";  
+   简单用法: String sql = "UPDATE employees SET last_name = ? WHERE id = ?";  
         jdbcTemplate.update(sql, "Jack", 5);  
 
 源码: public int update(String sql, PreparedStatementSetter pss) throws DataAccessException {
-        return this.update((PreparedStatementCreator)(new JdbcTemplate.SimplePreparedStatementCreator(sql)), (PreparedStatementSetter)pss);
+        return this.update((PreparedStatementCreator)(new JdbcTemplate.SimplePreparedStatementCreator(sql)),(PreparedStatementSetter)pss);
     }
 
 ![jdbctemplate](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplate.png)
