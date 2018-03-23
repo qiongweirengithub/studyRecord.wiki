@@ -1,5 +1,5 @@
 # 数据库连接关键词: 
-     Connection对象, Statement对象, Prestatement对象
+     Connection对象, Statement对象, PreparedStatement对象
 
 # JdbcTemplate:
    提供的常用方法: query(string), update(), execute(), batchUpdate(), 
