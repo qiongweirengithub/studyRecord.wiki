@@ -1,3 +1,20 @@
+# 数据库连接关键词: 
+     Connection对象, Statement对象, Prestatement对象
+
+# JdbcTemplate:
+   提供的常用方法: query(string), update(), execute(), batchUpdate(), 
+
+   用法: String sql = "UPDATE employees SET last_name = ? WHERE id = ?";  
+        jdbcTemplate.update(sql, "Jack", 5);  
+
+源码: public int update(String sql, PreparedStatementSetter pss) throws DataAccessException {
+        return this.update((PreparedStatementCreator)(new JdbcTemplate.SimplePreparedStatementCreator(sql)), (PreparedStatementSetter)pss);
+    }
+
+    ![jdbctemplate](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplate.png)
+
+
+
 # 数据库连接池:
    ## 优点:
       跟其他的池化技术一样, 使用数据库连接池能够节省资源的创建和释放.
