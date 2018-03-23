@@ -49,11 +49,12 @@
    dataSource.setPoolPreparedStatements(false);   // for mysql 
 
 ## spring 注入方法
-   [https://segmentfault.com/a/1190000005642328](完整)
 
-   [http://blog.csdn.net/hj7jay/article/details/51686418](配置详情)
+   [完整实例](https://segmentfault.com/a/1190000005642328)
 
-   [https://www.cnblogs.com/wuyun-blog/p/5679073.html](配置讲解2)
+   [配置详情](http://blog.csdn.net/hj7jay/article/details/51686418)
+
+   [配置详解2](https://www.cnblogs.com/wuyun-blog/p/5679073.html)
 
    
  
