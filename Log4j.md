@@ -1,7 +1,17 @@
+# 包结构:
+![package](https://github.com/qiongweirengithub/studyRecord/blob/master/Log4j_package.png)
+
 # 门面模式:
  
 # 核心类与方法解读:
 ## LoggerFactory:
-`private static String STATIC_LOGGER_BINDER_PATH = "org/slf4j/impl/StaticLoggerBinder.class";
-使用classloader加载上述class, 所有实现了Log4j接口的包名称都是上述的.`    
+
+* private static String STATIC_LOGGER_BINDER_PATH = "org/slf4j/impl/StaticLoggerBinder.class";  
+* 使用classloader加载上述class(其实就是实现类), 所有实现了Log4j接口的包名称都是上述的.
+* findPossibleStaticLoggerBinderPathSet()  ->  
+* * 流程见下图, 目的获取实现类:
+![process](https://github.com/qiongweirengithub/studyRecord/blob/master/Log4jFactory.png)
+
+
+
 
