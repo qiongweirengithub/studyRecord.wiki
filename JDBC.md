@@ -19,6 +19,7 @@
 源码: public int update(String sql, PreparedStatementSetter pss) throws DataAccessException {
         return this.update((PreparedStatementCreator)(new JdbcTemplate.SimplePreparedStatementCreator(sql)),(PreparedStatementSetter)pss);
     }
+![process](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplateProcesing.png)
 
 ![jdbctemplate](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplate.png)
 
