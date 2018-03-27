@@ -2,7 +2,7 @@
 ![package](https://github.com/qiongweirengithub/studyRecord/blob/master/Log4j_package.png)
 
 # 门面模式:
- 
+  
 # 核心类与方法解读:
 ## LoggerFactory:
 
@@ -11,6 +11,8 @@
 * findPossibleStaticLoggerBinderPathSet()  ->  
 * * 流程见下图, 目的获取实现类:
 ![process](https://github.com/qiongweirengithub/studyRecord/blob/master/Log4jFactory.png)
+
+# 配置详解:
 
 
 
