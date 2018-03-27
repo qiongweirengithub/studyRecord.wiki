@@ -14,6 +14,12 @@
 
 # 配置详解:
 
+
+# Logback:
+##  配置读取:
+![配置读取](https://github.com/qiongweirengithub/studyRecord/blob/master/Logback_configure_read.png)
+
+
 # 链接:
 * LINK: 
  [讲解](https://www.cnblogs.com/xing901022/p/4149524.html)
