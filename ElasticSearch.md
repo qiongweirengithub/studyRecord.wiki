@@ -51,7 +51,7 @@
                   
 * java api 客户端实现：
 
-            [搜索附近的人](https://blog.csdn.net/luosai19910103/article/details/53729783)
-            [搜索附近的人](https://blog.csdn.net/tianyaleixiaowu/article/details/76177583)
+[搜索附近的人](https://blog.csdn.net/luosai19910103/article/details/53729783)
+[搜索附近的人](https://blog.csdn.net/tianyaleixiaowu/article/details/76177583)
 
                 
