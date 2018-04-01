@@ -45,9 +45,12 @@
 [elasticSearch入门指令](https://blog.csdn.net/u011404265/article/details/51321453)
 
 [GEO指令](https://blog.csdn.net/bingduanlbd/article/details/52253542)
+
 [GEO官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/2.1/geo-point.html)
 
 [csdn总览](https://blog.csdn.net/column/details/15461.html)
+
+[指令实例](https://www.cnblogs.com/pilihaotian/p/5830754.html)
                   
 * java api 客户端实现：
 
