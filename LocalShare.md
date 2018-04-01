@@ -68,4 +68,8 @@
 
 
 
+查询：
 http://localhost:8080/locationsShare/search?repository=locationsshare&table=message&horizontalRange=100&verticalRange=100&currentLati=85&currentLong=85&user=qw&userId=01&page=1&count=10
+
+添加：
+http://localhost:8080/locationsShare/push?repository=locationsshare&table=message&currentLati=85&currentLong=85&user=qw&userId=01&content=wwwwwww
