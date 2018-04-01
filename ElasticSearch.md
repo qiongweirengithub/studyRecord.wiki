@@ -54,7 +54,13 @@
 [搜索附近的人](https://blog.csdn.net/luosai19910103/article/details/53729783)
 [搜索附近的人](https://blog.csdn.net/tianyaleixiaowu/article/details/76177583)
 
-        
+
+* 常用指令： 
+curl 'localhost:9200/_cat/nodes?v'
+curl 'localhost:9200/_cat/indices?v'
+curl  'localhost:9200/locationsshare/_mapping/message'
+
+   
 * EROR LOG:
 
          java.lang.IllegalArgumentException: Validation Failed: 1: [geo_distance] center point latitude is invalid: 100.0;
