@@ -56,9 +56,15 @@
 
 
 * 常用指令： 
-curl 'localhost:9200/_cat/nodes?v'
-curl 'localhost:9200/_cat/indices?v'
-curl  'localhost:9200/locationsshare/_mapping/message'
+
+           curl 'localhost:9200/_cat/nodes?v' 
+           curl 'localhost:9200/_cat/indices?v'
+           curl  'localhost:9200/locationsshare/_mapping/message'
+           curl -H "Content-Type: application/json"  -XPOST 'localhost:9200/locationsshare/_search?pretty' -d '
+{
+"query":{"match_all":{}}
+}'
+
 
    
 * EROR LOG:
