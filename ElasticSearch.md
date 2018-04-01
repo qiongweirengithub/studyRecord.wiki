@@ -65,10 +65,11 @@ curl  'localhost:9200/locationsshare/_mapping/message'
 
          1. java.lang.IllegalArgumentException: Validation Failed: 1: [geo_distance] center point latitude is invalid: 100.0;
 
-        2. java.lang.IllegalArgumentException: The number of object passed must be even but was [1]
-	org.elasticsearch.action.index.IndexRequest.source(IndexRequest.java:360)
-	org.elasticsearch.action.index.IndexRequest.source(IndexRequest.java:347)
-	org.elasticsearch.action.index.IndexRequestBuilder.setSource(IndexRequestBuilder.java:161)
-
-
+        2. java.lang.IllegalArgumentException: The number of object passed must be even but was [1]   ->  必须时偶数
+	   org.elasticsearch.action.index.IndexRequest.source(IndexRequest.java:360)
+	   org.elasticsearch.action.index.IndexRequest.source(IndexRequest.java:347)
+	   org.elasticsearch.action.index.IndexRequestBuilder.setSource(IndexRequestBuilder.java:161)
+        2 原因分析 ： 
+         IndexRequest request = esClient.prepareIndex(newRecord.getRepository(), newRecord.getTable()).setSource(record).request();
+         setSource(record)， record 值应该是xml XContentBuilder (filed:value)格式， 不应该是XContentBuilder.toString  
        
