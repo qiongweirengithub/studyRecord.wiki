@@ -31,3 +31,13 @@
 ![](https://github.com/qiongweirengithub/studyRecord/blob/master/iterators%26iterable.png)
 
 [迭代器设计](http://www.jb51.net/article/124373.htm)
+[迭代器设计](https://blog.csdn.net/lemon_tree12138/article/details/50799562)
+
+# 优点: 
+ 
+       1. 只暴露给外部一个遍历方法, 不需要外部关心数据内部的组织结构.
+       2. 元素游走访问的责任交给了迭代器对象, 而不是要访问的对象.
+
+# 设计模式: 
+![迭代器模式](https://github.com/qiongweirengithub/studyRecord/blob/master/IteratorPattern)
+
