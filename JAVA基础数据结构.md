@@ -20,5 +20,12 @@
        原因分析: 
 ![迭代过程](https://github.com/qiongweirengithub/studyRecord/blob/master/Iterators%23filter.png)
 ![核心函数](https://github.com/qiongweirengithub/studyRecord/blob/master/AbstractIterator%23coreFunction.png)
-       迭代结束, 将迭代器状态置为done, 导致迭代器已经遍历结束.
-       何时迭代结束的? -->  System.out.println(JSON.toJSON(filterItem3));
+       1. 迭代结束, 将迭代器状态置为done, 导致迭代器已经遍历结束.
+       2. 何时迭代结束的? -->  System.out.println(JSON.toJSON(filterItem3));
+       3. 上述过程获取的是一个迭代器.
+
+# Iterator 与 Iterable 的区别 
+  
+       iterator 是一个迭代器, (上述问题是, 一个迭代器只能使用一次)
+       iterable 是一个可迭代对象, 通过 iterable.iterator 获取此对象的迭代器, 可获取多次
+![](https://github.com/qiongweirengithub/studyRecord/blob/master/iterators%26iterable.png)
