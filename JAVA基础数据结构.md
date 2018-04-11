@@ -29,3 +29,5 @@
        iterator 是一个迭代器, (上述问题是, 一个迭代器只能使用一次)
        iterable 是一个可迭代对象, 通过 iterable.iterator 获取此对象的迭代器, 可获取多次
 ![](https://github.com/qiongweirengithub/studyRecord/blob/master/iterators%26iterable.png)
+
+[迭代器设计](http://www.jb51.net/article/124373.htm)
