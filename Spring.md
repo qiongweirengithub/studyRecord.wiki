@@ -51,6 +51,8 @@ private void scheduledQmonitor(){
 
         ScheduledExecutorService scheduledTask = Executors.newSingleThreadScheduledExecutor();
         // 定时任务与redis服务有关, 需要等bean加载结束才执行.
+        // 此处的问题在于, 本方法是aspectj生成的切面类中, 只能通过容器获取bean, 所以碰到了获取为空的错误.
+        // 如果这个类是一个普通的spring托管的bean, 可直接通过注释@PostConstruct执行, @PostConstruct会在所有的依赖注入完成后执行. 
         final RedisService redisService = SpringContextHolder.getBean(RedisService.class);
 
         scheduledTask.scheduleAtFixedRate(new Runnable() {
