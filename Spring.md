@@ -72,5 +72,6 @@ private void scheduledQmonitor(){
     }
 
 ```
+[监听spring容器加载结束](http://zhaoshijie.iteye.com/blog/1974682)
 
 
