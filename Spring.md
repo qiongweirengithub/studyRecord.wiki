@@ -1,0 +1,74 @@
+# ApplicationContextAware 实现这个接口, 根据 Class(或者bean的name) 从 spring的获取对应 的 bean
+
+```
+package com.qunar.flight.pifa.b2b.context;
+import org.apache.commons.lang3.Validate;
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.stereotype.Component;
+
+@Component
+public class SpringContextHolder implements ApplicationContextAware {
+
+    private static ApplicationContext applicationContext = null;
+
+    @SuppressWarnings("unchecked")
+    public static <T> T getBean(String name) {
+        assertContextInjected();
+        return (T) applicationContext.getBean(name);
+    }
+
+    public static <T> T getBean(Class<T> requiredType) {
+        assertContextInjected();
+        return applicationContext.getBean(requiredType);
+    }
+
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+        if (SpringContextHolder.applicationContext == null) {
+            SpringContextHolder.applicationContext = applicationContext;
+        }
+    }
+
+    /**
+     * 检查ApplicationContext不为空.
+     */
+    private static void assertContextInjected() {
+        Validate.validState(applicationContext != null,
+                "applicaitonContext属性未注入, 请在applicationContext.xml中定义SpringContextHolder.");
+    }
+}
+
+```
+
+
+# ApplicationListener<ContextRefreshedEvent> 实现这个接口, 监听spring容器的所有bean是否都加载完毕
+
+```
+
+private void scheduledQmonitor(){
+
+        ScheduledExecutorService scheduledTask = Executors.newSingleThreadScheduledExecutor();
+        // 定时任务与redis服务有关, 需要等bean加载结束才执行.
+        final RedisService redisService = SpringContextHolder.getBean(RedisService.class);
+
+        scheduledTask.scheduleAtFixedRate(new Runnable() {
+            @Override public void run() {
+                // dosoming
+            }
+        }, 0,DateTimeConstants.SECONDS_PER_MINUTE *2, TimeUnit.SECONDS);
+
+    }
+
+    @Override public void onApplicationEvent(ContextRefreshedEvent event) {
+        // 容器加载完成, 调用指定服务
+        if(event.getApplicationContext().getParent()==null) {
+            logger.info("加载bean结束2--");
+            scheduledQmonitor();
+        }
+    }
+
+```
+
+
