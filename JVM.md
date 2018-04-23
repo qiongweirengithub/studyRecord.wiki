@@ -7,6 +7,8 @@
                
 # 内存结构
 ![jvm](https://github.com/qiongweirengithub/studyRecord/blob/master/r_sun-jdk-memory-area1.PNG)
+![jvmstruct](https://github.com/qiongweirengithub/studyRecord/blob/master/jvmStruct.jpg)
+![jvmstruct2](https://github.com/qiongweirengithub/studyRecord/blob/master/jvmStruct2.jpg)
 ## 堆(heap)和非堆(non-heap)
  
          堆:   jvm运行时根据参数开辟的, 作用是供代码使用的. (比如 new 的对象)
@@ -34,5 +36,20 @@
 ![shareArea](https://github.com/qiongweirengithub/studyRecord/blob/master/jvmShareArea.jpg)
 
 
+# GC触发机制
 
+       相关名词 : minor gc;  young gc; major gc ; full gc
+       1. minor gc : 年轻代gc, 所有线程均停, 时间很短, 
+                     Eden空间不足时触发, 将幸存对象转移至 survivor, 就是在Eden和FromSpace或ToSpace之间copy
+                     采用的策略是: Copying算法进行回收
+
+       2. major gc : 老年代gc, 
+                     采用的策略是: 采用标记(Mark)算法来进行回收
+
+
+       n. gc 方式
+             串行gc(SerialGC), 并行gc(ParNew), 并行回收gc(ParallelScavenge)
+             可以通过配置的形式制定gc的方式.
           
+## gc 引起的内存泄露问题
+[内存泄露分析](https://www.cnblogs.com/clarke157/p/7903660.html)
