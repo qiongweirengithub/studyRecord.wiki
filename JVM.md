@@ -3,8 +3,21 @@
                YGC与FGC 都会导致程序jvm中程序的中断
 
                调整jvm参数可以改变jvm的gc策略, 减少程序的gc工作.
-              
-               
+## 常用的配置
+   
+       -Xms: 初始申请的堆大小
+       -Xmx: 最大堆大小
+       -Xmn: eden+ 2 survivor space
+       -XX:perm: 设置持久带初始值(1/64)
+       -XX:MaxPermSize: 持久带最大值(1/4)
+       -Xss: 线程的栈的大小
+       -XX:NewRatio: 年轻代与老年代的比例
+       -XX:SurvivorRatio: Eden区与Survivor区的大小比值       
+       -XX:+PrintGC: 输出gc日志:  [GC 118250K->113543K(130112K), 0.0094143 secs]
+       -XX:+PrintGCDetails
+[更多配置详解](https://www.cnblogs.com/redcreen/archive/2011/05/04/2037057.html)
+
+    
 # 内存结构
 ![jvm](https://github.com/qiongweirengithub/studyRecord/blob/master/r_sun-jdk-memory-area1.PNG)
 ![jvmstruct](https://github.com/qiongweirengithub/studyRecord/blob/master/jvmStruct.jpg)
