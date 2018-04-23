@@ -63,6 +63,15 @@
        n. gc 方式
              串行gc(SerialGC), 并行gc(ParNew), 并行回收gc(ParallelScavenge)
              可以通过配置的形式制定gc的方式.
+
+## gc定位垃圾对象
+
+[引用计数算法与可达性算法](https://www.zhihu.com/question/21539353/answer/18596488)
           
 ## gc 引起的内存泄露问题
 [内存泄露分析](https://www.cnblogs.com/clarke157/p/7903660.html)
+
+# 参考博文链接
+[参考博文](https://www.cnblogs.com/SaraMoring/p/5713732.html)
+[参考博文](https://www.zhihu.com/question/21539353/answer/18596488)
+[示例引起各种问题](https://www.cnblogs.com/hzhtracy/p/4574823.html)
