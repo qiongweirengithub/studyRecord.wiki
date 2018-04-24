@@ -60,9 +60,19 @@
                      采用的策略是: 采用标记(Mark)算法来进行回收
 
 
-       n. gc 方式
-             串行gc(SerialGC), 并行gc(ParNew), 并行回收gc(ParallelScavenge)
-             可以通过配置的形式制定gc的方式.
+       n. gc 垃圾收集器
+             1. 串行gc(SerialGC), 一个线程去回收, 新生代复制算法、老年代标记-压缩, 垃圾收集的过程中会Stop The World（服务暂停）,  -XX:+UseSerialGC
+
+             2. 并行gc(ParNew) , 新生代并行，老年代串行, -XX:+UseParNewGC, 或者限制线程个数: -XX:ParallelGCThreads 限制线程数量
+             3. Parallel Scavenge收集器类似ParNew收集器, 吞吐量。可以通过参数来打开自适应调节策略, 目的是优化吞吐量, -XX:+UseParallelGC
+
+             4. CMS(Concurrent Mark Sweep)收集器, 获取最短回收停顿时间为目标的收集器, 
+                分为四个阶段(CMS initial mark(stoptheword), CMS concurrent mark, CMS remark(stoptheword), CMS concurrent sweep)
+                 并发收集、低停顿 , 但是会造成大量碎片, 并发阶段会降低吞吐量
+                 -XX:+UseConcMarkSweepGC, -XX:+CMSFullGCsBeforeCompaction, -XX:ParallelCMSThreads
+
+             5. G1收集器
+
 
 ## gc定位垃圾对象
 
