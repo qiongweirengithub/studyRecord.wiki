@@ -83,6 +83,11 @@
 
 # 参考博文链接
 [参考博文](https://www.cnblogs.com/SaraMoring/p/5713732.html)
+
 [参考博文](https://www.zhihu.com/question/21539353/answer/18596488)
+
 [参考博文](https://www.cnblogs.com/xing901022/p/7725961.html)
+
+[收集器](https://www.cnblogs.com/ityouknow/p/5614961.html)
+
 [示例引起各种问题](https://www.cnblogs.com/hzhtracy/p/4574823.html)
