@@ -91,3 +91,5 @@
 [收集器](https://www.cnblogs.com/ityouknow/p/5614961.html)
 
 [示例引起各种问题](https://www.cnblogs.com/hzhtracy/p/4574823.html)
+
+[GC日志分析](https://blog.csdn.net/wanglha/article/details/48713217)
