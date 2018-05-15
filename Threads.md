@@ -2,6 +2,8 @@
 
     线程状态 : 
 ![线程状态](https://github.com/qiongweirengithub/studyRecord/blob/master/ThreadStatus.png)
+
+[线程中断,休眠,让步, 合并,](https://blog.csdn.net/ghsau/article/details/17560467)
  
 ## 线程打断机制
 
@@ -9,7 +11,10 @@
     2. 使用interupt(), 发送中断信号, 改变被调用线程的运行状态.
        (1). 调用线程的interupt()方法, 会抛出了InterruptedException异常, 抛出异常之后线程的状态马上就会被置为非中断状态，如果catch语句没有处理异常，则下一 次循环中isInterrupted()为false，线程会继续执行，可能你N次抛出异常，也无法让线程停止。
        (2). double check , 通过使用状态判断线程的打断情况. 
+
 [正确打断线程](https://blog.csdn.net/oscar999/article/details/1755759)
+
+[线程中断测试](https://blog.csdn.net/sunxing007/article/details/9123363)
 
     3. 被打断的线程的理解: 
         对于非阻塞中的线程, 只是改变了中断状态, 即Thread.isInterrupted()将返回true; 
