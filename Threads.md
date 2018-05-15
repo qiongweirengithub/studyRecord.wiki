@@ -1,6 +1,7 @@
 # 线程
 
-    线程状态 :
+    线程状态 : 
+![线程状态](https://github.com/qiongweirengithub/studyRecord/blob/master/ThreadStatus.png)
  
 ## 线程打断机制
 
@@ -27,23 +28,13 @@
         .....
 
 ## ThreadPoolExecutor
-
+![架构](https://github.com/qiongweirengithub/studyRecord/blob/master/ThreadPoolExecutor.png)
    
 
 ## ScheduledExecutorService 分析
- 
-       
-      
+![架构](https://github.com/qiongweirengithub/studyRecord/blob/master/ScheduledThreadPoolExecutor.png)
 
-
-
-
-
-
-
-
-https://www.cnblogs.com/nullzx/archive/2016/02/14/5188890.html
-
+[ScheduledThreadPool分析](https://www.cnblogs.com/nullzx/archive/2016/02/14/5188890.html)
 
 
 
