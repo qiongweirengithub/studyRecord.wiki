@@ -1,4 +1,26 @@
+# 线程
+
+    线程状态 : 
+
 # 线程池
+## 相关包
+ 
+     java.util.concurrent.*  
+
+## 创建方式 
+
+     (1).  ExcutorService pool = Executors.newFixedThreadPool(int);
+     (2).  ExecutorService executorService2 = new ThreadPoolExecutor(corePollSize, maxiMumPoolSize, keepAliveTime, timeUnit, blockingRunnableQueue, threadFactory, rejectHandler);
+        .....
+
+## ThreadPoolExecutor
+
+   
+
+## ScheduledExecutorService 分析
+ 
+       
+      
 
 
 
@@ -7,7 +29,7 @@
 
 
 
-
+https://www.cnblogs.com/nullzx/archive/2016/02/14/5188890.html
 
 
 
