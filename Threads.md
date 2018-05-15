@@ -1,6 +1,19 @@
 # 线程
 
-    线程状态 : 
+    线程状态 :
+ 
+## 线程打断机制
+
+    1. 尽量不要使用stop()方法.
+    2. 使用interupt(), 发送中断信号, 改变被调用线程的运行状态.
+       (1). 调用线程的interupt()方法, 会抛出了InterruptedException异常, 抛出异常之后线程的状态马上就会被置为非中断状态，如果catch语句没有处理异常，则下一 次循环中isInterrupted()为false，线程会继续执行，可能你N次抛出异常，也无法让线程停止。
+       (2). double check , 通过使用状态判断线程的打断情况. 
+[正确打断线程](https://blog.csdn.net/oscar999/article/details/1755759)
+
+    3. 被打断的线程的理解: 
+        对于非阻塞中的线程, 只是改变了中断状态, 即Thread.isInterrupted()将返回true; 
+        对于可取消的阻塞状态中的线程, 比如等待在这些函数上的线程, Thread.sleep(), Object.wait(), Thread.join(), 这个线程收到中断信号后, 会抛出InterruptedException, 同时会把中断状态置回为false.注意是设置为false.
+        尝试获取一个内部锁的操作（进入一个 synchronized 块）是不能被中断的，
 
 # 线程池
 ## 相关包
@@ -77,7 +90,8 @@ public class MtOrderChecker extends AbstractChecker {
      */
     private static  List<TtsOrder> abnormalTtsOrders = Lists.newCopyOnWriteArrayList();
 
-    @Override public List<Model> getAbnormalOrder(List<Model> ttsOrders, String domain) {
+    @Override 
+public List<Model> getAbnormalOrder(List<Model> ttsOrders, String domain) {
         abnormalTtsOrders.clear();
         List<Task> tasks = Lists.newArrayList();
 
@@ -132,7 +146,9 @@ public class MtOrderChecker extends AbstractChecker {
          */
         List<Future<Integer>> futures = Lists.newArrayList();
         try {
-            futures = executorService.invokeAll(workers);
+            // 等待指定时间后, 线程池会调用 所有线程的cancel, 执行线程的Interupt(), 打断线程, 并抛出异常.
+            // invokeAll 的源码, finally{} , 调用FutureTask.cancel()  -> t.interrupt();
+            futures = executorService.invokeAll(workers, 100, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             logger.error("线程池被打断", e);
         }
