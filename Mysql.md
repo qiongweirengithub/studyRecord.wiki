@@ -20,8 +20,8 @@
 
    2. 过滤性强的条件语句放前边.
    2. use index();
-   3. 
-
+   3. 索引的高选择性(区分度), show index from table   ->  Cardinality字段代表索引中不重复记录的预估值
+[Cardinality](https://www.cnblogs.com/olinux/p/5140615.html)
 ## 死锁分析
 
 [死锁分析](http://www.jb51.net/article/106247.htm)
