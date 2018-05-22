@@ -213,3 +213,168 @@ public List<Model> getAbnormalOrder(List<Model> ttsOrders, String domain) {
 
 }
 ```
+
+## 线程之间通信(condition篇)
+```
+public class ConditionTest {
+
+    public static void main(String[] args) {
+
+     final BlockQueue<String> blockQueue = new BlockQueue<>();
+     Producer producer = new Producer(blockQueue);
+     Consumer consumer = new Consumer(blockQueue);
+
+        Runnable monitor = () -> {
+            for(;;) {
+                System.out.println("xx" + blockQueue.getQueueSize());
+                try {
+                    TimeUnit.SECONDS.sleep(1);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        };
+
+        ExecutorService executor = Executors.newFixedThreadPool(1);
+
+        executor.submit(monitor);
+
+        // executor.shutdown() -> 直接关闭线程池, 不等待.
+        // 等待所有线程执行完毕, 发出shutdown信号
+        try {
+            executor.awaitTermination(10, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        producer.start();
+        consumer.start();
+
+    }
+}
+
+
+class BlockQueue<T> {
+
+    private  List<T> queue = Lists.newArrayList();
+
+    private static int queueSize = 10;
+
+    private ReentrantLock lock = new ReentrantLock();
+
+    private Condition notfullCondition = lock.newCondition();
+    private Condition isEmptyCondition = lock.newCondition();
+
+    public  int getQueueSize() {
+        return queue.size();
+    }
+
+    public boolean put(T item) throws InterruptedException {
+        lock.lock();
+        try {
+            if(queue.size() < queueSize) {
+                queue.add(item);
+                isEmptyCondition.signal();
+            } else {
+                notfullCondition.await();
+            }
+        } finally {
+            lock.unlock();
+        }
+        return true;
+    }
+    public T take() throws InterruptedException {
+        lock.lock();
+        try {
+            if(queue.size() == 0) {
+                isEmptyCondition.await();
+            }
+            T obj = queue.remove(0);
+            notfullCondition.signal();
+            return obj;
+
+        } finally {
+            lock.unlock();
+        }
+
+    }
+}
+
+
+class Producer {
+
+    private BlockQueue<String> queue;
+
+    public Producer(BlockQueue<String> queue) {
+        this.queue = queue;
+    }
+
+    public void start() {
+
+        ThreadFactory threadFactory = new ThreadFactoryBuilder().setNameFormat("producer-%d").build();
+
+        ScheduledExecutorService scheduledTask = new ScheduledThreadPoolExecutor(2, threadFactory);
+
+        scheduledTask.scheduleAtFixedRate(new Worker(queue), 0, 300, TimeUnit.MILLISECONDS);
+
+    }
+
+    class Worker implements Runnable {
+
+        private BlockQueue<String> queue;
+
+        public Worker(BlockQueue<String> queue) {
+            this.queue = queue;
+        }
+
+        @Override
+        public void run() {
+            try {
+                System.out.println(Thread.currentThread() + "producing");
+                queue.put("producer");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+class Consumer {
+
+    private BlockQueue queue;
+
+    public Consumer(BlockQueue queue) {
+        this.queue = queue;
+    }
+
+    public void start() {
+        ThreadFactory threadFactory = new ThreadFactoryBuilder().setNameFormat("producer-%d").build();
+
+        ScheduledExecutorService scheduledTask = new ScheduledThreadPoolExecutor(2, threadFactory);
+
+        scheduledTask.scheduleAtFixedRate(new Worker(queue), 0, 1000, TimeUnit.MILLISECONDS);
+        scheduledTask.scheduleAtFixedRate(new Worker(queue), 0, 500, TimeUnit.MILLISECONDS);
+
+    }
+
+    class Worker implements Runnable {
+
+        private BlockQueue queue;
+
+        public Worker(BlockQueue queue) {
+            this.queue = queue;
+        }
+
+        @Override public void run() {
+            try {
+                System.out.println(Thread.currentThread() + "consuming");
+                queue.take();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+}
+
+```
