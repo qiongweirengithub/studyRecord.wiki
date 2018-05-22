@@ -21,6 +21,16 @@
         对于可取消的阻塞状态中的线程, 比如等待在这些函数上的线程, Thread.sleep(), Object.wait(), Thread.join(), 这个线程收到中断信号后, 会抛出InterruptedException, 同时会把中断状态置回为false.注意是设置为false.
         尝试获取一个内部锁的操作（进入一个 synchronized 块）是不能被中断的，
 
+## 线程间通信 
+
+     wait/notify机制 
+        使用了Object类的 wait() 和 notify() 方法。
+        (1) 线程公用一个lock, 等待的线程调用lock.wait(), 运行的线程调用lock.notify(), 唤醒等待的线程.
+        (2) wait会释放占有的锁,notify和notifyAll不会释放占用的锁.
+     
+     condition : wait()/signal() 机制
+[Condition队列分析](https://blog.csdn.net/fuyuwei2015/article/details/72602182)        
+
 # 线程池
 ## 相关包
  
