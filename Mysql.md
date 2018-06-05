@@ -25,3 +25,44 @@
 ## 死锁分析
 
 [死锁分析](http://www.jb51.net/article/106247.htm)
+
+
+
+
+# Mysql 锁分析 
+## mysql 锁
+
+      1. 事务的 acid 不能保证更新丢失, 需要对更新过程加一定锁进行保证. 
+            (1). acid 面临的问题,事务并发调度的问题: 脏读（dirty read）,不可重复读（unrepeatable read）,
+                                                幻读（phantom read）, 丢失更新：(第一类:A事务撤销时，把已提交的B事务的数据覆盖掉。第二类：A事务提交时，把已提交的B事务的数据覆盖掉。
+            
+            (2). 解决acid事务并发调度问题方案:三级封锁协议
+                 一级封锁协议: 事务T对R有写操作,T在读操作前必须对R加X锁(排它锁).直到事务结束才释放.
+                 二级封锁协议: 一级封锁协议 + 事务T对R读取前添加S锁. 读完后释放S锁.
+                 三级封锁协议: 一级封锁协议 + 事务T对R读取前添加S锁. 事务结束后释放S锁.
+
+            (3). mysql提供的解决方案:意向锁解决并发调度问题, 隔离性级别(与三级封锁协议类似概念) 
+                 Read Uncommitted、Read Committed、Repeatable Read、Serializable
+                 上述隔离性级别同样是通过使用意向锁对数据操作前进行 **加锁**, 解决并发调度问题.
+                 对于一个事务可以**指定其 隔离性级别** .
+
+            (4). 事务的实现方式:  锁协议、MVCC、时间戳排序协议、有效性检查协议
+ 
+   
+       2. 表锁, 叶锁, 行锁
+           mysql 支持的存储引擎: myiSAM, Innodb, 
+           (1). MyiSAM : 只有表锁(读/写), 无事务概念, 锁力度大
+           (2). InnoDB : 行锁 和 表锁, 支持事务???.
+                InnoDB中, 执行select,insert,update,delete等自动获取相关锁.
+
+       3. 解决丢失修改--乐观锁和悲观锁
+
+[InnoDB行锁与表锁-主键关系分析](http://blog.techbeta.me/2014/11/mysql-for-update/) 
+
+[加锁原理分析](https://blog.csdn.net/xifeijian/article/details/20313977)
+
+           分析数据库锁情况 : show status like 'innodb_row_lock%';
+
+
+
+
