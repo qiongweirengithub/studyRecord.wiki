@@ -1,6 +1,8 @@
 # 优化 : 
 [经典入门](https://tech.meituan.com/mysql-index.html)
 
+![Mysql架构](https://github.com/qiongweirengithub/studyRecord/blob/master/mysqlStruct.png)
+
 ## mysql 存储引擎 
   
    1. MyISAM 与 Innodb
@@ -37,10 +39,11 @@
            (1). MyiSAM : 只有表锁(读/写), 无事务概念, 锁力度大
            (2). InnoDB : 行锁 和 表锁, 支持事务(**存储引擎事务决定是否支持事务 和 事务的实现方式**).
                 InnoDB中, 执行select,insert,update,delete等自动获取相关锁.
+![InnoDB-MyISAM](https://github.com/qiongweirengithub/studyRecord/blob/master/InnoDB-MyISAM%E5%AD%98%E5%82%A8%E5%BC%95%E6%93%8E.png)
 
       2. MySQL InnoDB通过 锁协议 来实现事务的一致性和隔离性
          MySQL Innodb中“MVCC多版本一致性读”功能的实现是基于 undo-log(重点) 的
-  
+![InnoDB存储结构](https://github.com/qiongweirengithub/studyRecord/blob/master/MySqlRecordStruct.png)
          MVCC 流程分析: 
                            
 [Mysql架构以及其事务支持分析](https://blog.csdn.net/zx64881926/article/details/75150421)
