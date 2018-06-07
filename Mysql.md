@@ -45,8 +45,8 @@
                                                 幻读（phantom read）, 丢失更新：(第一类:A事务撤销时，把已提交的B事务的数据覆盖掉。第二类：A事务提交时，把已提交的B事务的数据覆盖掉。
 
             (2). 隐式事务／显示事务
-　　　　　　　　　　隐式事务：　autocommit=true, 每条sql是一个事务．
-　　　　　　　　　　显示事务：　autocommit=false, START TRANSACTION/BEGIN 开启事务, COMMIT/ROLLBACK 显式结束事务
+                 隐式事务：　autocommit=true, 每条sql是一个事务．
+                 显示事务：　autocommit=false, START TRANSACTION/BEGIN 开启事务, COMMIT/ROLLBACK 显式结束事务
             
             (3). 显式查看/设置隔离级别:
                   SELECT @@global.tx_isolation, @@session.tx_isolation;
