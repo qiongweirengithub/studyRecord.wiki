@@ -38,21 +38,33 @@
            (2). InnoDB : 行锁 和 表锁, 支持事务(**存储引擎事务决定是否支持事务 和 事务的实现方式**).
                 InnoDB中, 执行select,insert,update,delete等自动获取相关锁.
 
-      2. 事务的 acid 不能保证更新丢失, **需要对事务过程加一定机制进行保证**. 
+      2. MySQL InnoDB通过锁来实现事务的一致性和隔离性?　疑问，MVCC
+
+      3. 事务的 acid 不能保证更新丢失, **需要对事务过程加一定机制进行保证**. 
             (1). acid 面临的问题,事务并发调度的问题: 脏读（dirty read）,不可重复读（unrepeatable read）,
                                                 幻读（phantom read）, 丢失更新：(第一类:A事务撤销时，把已提交的B事务的数据覆盖掉。第二类：A事务提交时，把已提交的B事务的数据覆盖掉。
+
+            (2). 隐式事务／显示事务
+　　　　　　　　　　隐式事务：　autocommit=true, 每条sql是一个事务．
+　　　　　　　　　　显示事务：　autocommit=false, START TRANSACTION/BEGIN 开启事务, COMMIT/ROLLBACK 显式结束事务
             
-            (2). 解决acid事务并发调度问题方案:三级封锁协议
+            (3). 显式查看/设置隔离级别:
+                  SELECT @@global.tx_isolation, @@session.tx_isolation;
+                  SET GLOBAL/SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+                  
+            (4). 解决acid事务并发调度问题方案:三级封锁协议
                  一级封锁协议: 事务T对R有写操作,T在读操作前必须对R加X锁(排它锁).直到事务结束才释放.
                  二级封锁协议: 一级封锁协议 + 事务T对R读取前添加S锁. 读完后释放S锁.
                  三级封锁协议: 一级封锁协议 + 事务T对R读取前添加S锁. 事务结束后释放S锁.
 
-            (3). mysql提供的解决方案:意向锁解决并发调度问题, 隔离性级别(与三级封锁协议类似概念) 
+            (5). mysql提供的解决方案:意向锁解决并发调度问题, 隔离性级别(与三级封锁协议类似概念) 
                  Read Uncommitted、Read Committed、Repeatable Read、Serializable
                  上述隔离性级别同样是通过使用意向锁对数据操作前进行 **加锁**, 解决并发调度问题.
                  对于一个事务可以**指定其 隔离性级别** .
 
-            (4). 事务的实现方式:  锁协议、MVCC、时间戳排序协议、有效性检查协议
+            (6). 事务的实现方式:  锁协议、MVCC、时间戳排序协议、有效性检查协议
+
+[事务深入理解与测试](https://blog.csdn.net/zyz511919766/article/details/49450849)
  
 
        3. 解决丢失修改--乐观锁和悲观锁
