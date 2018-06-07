@@ -38,7 +38,13 @@
            (2). InnoDB : 行锁 和 表锁, 支持事务(**存储引擎事务决定是否支持事务 和 事务的实现方式**).
                 InnoDB中, 执行select,insert,update,delete等自动获取相关锁.
 
-      2. MySQL InnoDB通过锁来实现事务的一致性和隔离性?　疑问，MVCC
+      2. MySQL InnoDB通过 锁协议 来实现事务的一致性和隔离性
+         MySQL Innodb中“MVCC多版本一致性读”功能的实现是基于 undo-log(重点) 的
+  
+         MVCC 流程分析: 
+                           
+[Mysql架构以及其事务支持分析](https://blog.csdn.net/zx64881926/article/details/75150421)
+
 
       3. 事务的 acid 不能保证更新丢失, **需要对事务过程加一定机制进行保证**. 
             (1). acid 面临的问题,事务并发调度的问题: 脏读（dirty read）,不可重复读（unrepeatable read）,
@@ -78,6 +84,8 @@
 
 [InnoDB行锁与表锁-主键关系分析](http://blog.techbeta.me/2014/11/mysql-for-update/) 
 
+[mysql事务与锁及测试](https://www.cnblogs.com/deliver/p/5730616.html)
+
 [加锁原理分析](https://blog.csdn.net/xifeijian/article/details/20313977)
 
            分析数据库锁情况 : show status like 'innodb_row_lock%';
@@ -85,3 +93,5 @@
 
 
 
+
+***
