@@ -39,6 +39,21 @@
 * 静态工厂方法模式, (大量对象需要创建, 实现同一个接口)
 
 工厂类: 
+
+
+Facade 模式:
+
+        (1). 门面提供一个统一的接口( unified interface ) 进行管理所有子系统.
+        (2). 子系统的高级接口抽象 -> 所有在一个门面管理下的子系统都可以实现一个抽象接口( unified interface ).
+        (3). 门面通过组合子系统, 对所有子系统进行系统的管理.
+[FacadePattern 代码参考](https://github.com/iluwatar/java-design-patterns/tree/master/facade)
+![FacadePatttern](https://github.com/qiongweirengithub/studyRecord/blob/master/FacadePattern.png)
+
+Chain 模式:
+
+        (1). 对于同一个请求(command objects), 可以进行链式handler(processing objects)进行处理, 直到被某一个handler处理结束.
+[Chain 代码设计](https://github.com/iluwatar/java-design-patterns/tree/master/chain)
+![ChainOfResponsibility](https://github.com/qiongweirengithub/studyRecord/blob/master/responsibilityChain.png)
   
    
  
