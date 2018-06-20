@@ -83,6 +83,7 @@
                  Read Uncommitted、Read Committed、Repeatable Read、Serializable
                  上述隔离性级别同样是通过使用意向锁对数据操作前进行 **加锁**, 解决并发调度问题.
                  对于一个事务可以**指定其 隔离性级别** .
+[锁协议实现事务分析](https://blog.csdn.net/huifeidedaxiang/article/details/79623256)
 
 ### MySQL Innodb MVCC实现事务的隔离级别 
          MVCC分为快照读和当前读.
@@ -97,7 +98,7 @@
 ![InnoDB存储结构](https://github.com/qiongweirengithub/studyRecord/blob/master/MySqlRecordStruct.png)
 
 [MVCC流程](http://www.cnblogs.com/chenpingzhao/p/5065316.html)
-
+[MVCC流程](https://blog.csdn.net/heroqiang/article/details/79024333)
 ![MVCC流程图](https://github.com/qiongweirengithub/studyRecord/blob/master/MVCC_FLOW.png)                           
 
 [Mysql架构以及其事务支持分析](https://blog.csdn.net/zx64881926/article/details/75150421)
