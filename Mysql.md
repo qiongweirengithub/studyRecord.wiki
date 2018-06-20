@@ -32,49 +32,78 @@
 
 
 # Mysql 锁分析 
-## mysql 锁与事务
-
+## mysql 锁
       1. 表锁, 叶锁, 行锁
            mysql 支持的存储引擎: myiSAM, Innodb, 
-           (1). MyiSAM : 只有表锁(读/写), 无事务概念, 锁力度大
-           (2). InnoDB : 行锁 和 表锁, 支持事务(**存储引擎事务决定是否支持事务 和 事务的实现方式**).
+           (1). MyiSAM : 只有表锁(读/写), 无事务概念, 锁力度大, 适合于读取请求多的系统.  
+           (2). InnoDB : 行锁 和 表锁, 支持事务(**存储引擎事务决定是否支持事务 和 事务的实现方式**). 
+                适合与写请求多的系统
                 InnoDB中, 执行select,insert,update,delete等自动获取相关锁.
+           (3). mysql锁类型 : X锁(排它锁),S锁(共享锁)
 ![InnoDB-MyISAM](https://github.com/qiongweirengithub/studyRecord/blob/master/InnoDB-MyISAM%E5%AD%98%E5%82%A8%E5%BC%95%E6%93%8E.png)
 
-      2. MySQL InnoDB通过 锁协议 来实现事务的一致性和隔离性
-         MySQL Innodb中“MVCC多版本一致性读”功能的实现是基于 undo-log(重点) 的
-![InnoDB存储结构](https://github.com/qiongweirengithub/studyRecord/blob/master/MySqlRecordStruct.png)
-         MVCC 流程分析: 
-                           
-[Mysql架构以及其事务支持分析](https://blog.csdn.net/zx64881926/article/details/75150421)
-
-
-      3. 事务的 acid 不能保证更新丢失, **需要对事务过程加一定机制进行保证**. 
-            (1). acid 面临的问题,事务并发调度的问题: 脏读（dirty read）,不可重复读（unrepeatable read）,
-                                                幻读（phantom read）, 丢失更新：(第一类:A事务撤销时，把已提交的B事务的数据覆盖掉。第二类：A事务提交时，把已提交的B事务的数据覆盖掉。
-
-            (2). 隐式事务／显示事务
+## 数据库事务
+      1. 事务特性 (ACID): 
+      2. 事务问题: 脏读（dirty read）,不可重复读（unrepeatable read）,幻读（phantom read）, 
+                 丢失更新：(第一类:A事务撤销时，把已提交的B事务的数据覆盖掉。第二类：A事务提交时，把已提交的B事务的数据覆盖掉。
+      3. 事务的隔离级别 : 
+           RU(read uncommit)  →  性能最好, 但是会出现脏读,不可重复读.
+           RC(read commited)  →  防止脏读, 会出现不可重复
+           RR(repeatable read) →  防止脏读,不可重复读.
+           Serializable               →  性能最低, 防止所有问题(包括幻读).
+      4. mysql事务机制相关知识: 
+           (1). 隐式事务／显示事务
                  隐式事务：　autocommit=true, 每条sql是一个事务．
                  显示事务：　autocommit=false, START TRANSACTION/BEGIN 开启事务, COMMIT/ROLLBACK 显式结束事务
-            
-            (3). 显式查看/设置隔离级别:
+           (2). 显式查看/设置隔离级别:
                   SELECT @@global.tx_isolation, @@session.tx_isolation;
                   SET GLOBAL/SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
-                  
-            (4). 解决acid事务并发调度问题方案:三级封锁协议
+                  查看隔离级别 : select @@session.tx_isolation; 
+                  设置隔离级别 : set session tx_isolation = 'REPEATABLE-READ'
+                  开始事务 : start transaction; .... ;commit;
+                  查看在执行的事务 : select * from information_schema.innodb_trx\G
+                 
+## 事务与锁的关系
+     事务为何需要锁: 
+      1. 事务机制实现的基础是锁.
+      2. 仅仅通过事务的特性无法保证数据的正确性(更新丢失).
+
+## 事务隔离级别实现:
+ 
+       事务隔离级别常用实现方式:  锁协议、MVCC、时间戳排序协议、有效性检查协议 
+ 
+### MySQL InnoDB 锁协议来实现事务的隔离级别
+           
+           (1)解决acid事务并发调度问题方案:三级封锁协议
                  一级封锁协议: 事务T对R有写操作,T在读操作前必须对R加X锁(排它锁).直到事务结束才释放.
                  二级封锁协议: 一级封锁协议 + 事务T对R读取前添加S锁. 读完后释放S锁.
                  三级封锁协议: 一级封锁协议 + 事务T对R读取前添加S锁. 事务结束后释放S锁.
 
-            (5). mysql提供的解决方案:意向锁解决并发调度问题, 隔离性级别(与三级封锁协议类似概念) 
+           (2). mysql提供的解决方案:意向锁解决并发调度问题, 隔离性级别(与三级封锁协议类似概念) 
                  Read Uncommitted、Read Committed、Repeatable Read、Serializable
                  上述隔离性级别同样是通过使用意向锁对数据操作前进行 **加锁**, 解决并发调度问题.
                  对于一个事务可以**指定其 隔离性级别** .
 
-            (6). 事务的实现方式:  锁协议、MVCC、时间戳排序协议、有效性检查协议
+### MySQL Innodb MVCC实现事务的隔离级别 
+         MVCC分为快照读和当前读.
+           快照读：简单的Select操作，不加锁（也会有例外）
+           当前读：特殊的读操作，Insert、Update、Delete操作，需要加锁
+         MVCC操作详情:
+           Insert：InnoDB在MVCC机制中，会在创建时间隐藏列更新为当前的事务ID，删除时间列是undefined
+           Select：MVCC中只会返回创建时间小于或等于当前事务ID且删除时间要么是undefined要么大于当前事务ID的记录，两个条件都满足的记录才是正确的
+           Delete：MVCC会在删除时间列更新当前事务ID，然后真正删除是由MySQL后台运行的独立线程去定时清理的
+           Update：MVCC中的Update被拆分成了Insert和Delete操作，显示插入一个更新后的记录（主键可能重复），然后标记原始记录，等待其被删除
+         “MVCC多版本一致性读”功能的实现是基于 undo-log(重点) 的
+![InnoDB存储结构](https://github.com/qiongweirengithub/studyRecord/blob/master/MySqlRecordStruct.png)
+
+[MVCC流程](http://www.cnblogs.com/chenpingzhao/p/5065316.html)
+
+![MVCC流程图](https://github.com/qiongweirengithub/studyRecord/blob/master/MVCC_FLOW.png)                           
+
+[Mysql架构以及其事务支持分析](https://blog.csdn.net/zx64881926/article/details/75150421)
 
 [事务深入理解与测试](https://blog.csdn.net/zyz511919766/article/details/49450849)
- 
+
 
        3. 解决丢失修改--乐观锁和悲观锁
            (1). 首先乐观锁和悲观锁是一个思想,而不是具体的实现,**不要与数据库的 表锁,页锁,行锁, 混为一谈.**
@@ -91,7 +120,7 @@
 
 [加锁原理分析](https://blog.csdn.net/xifeijian/article/details/20313977)
 
-           分析数据库锁情况 : show status like 'innodb_row_lock%';
+分析数据库锁情况 : show status like 'innodb_row_lock%';
 
 
 
