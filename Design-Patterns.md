@@ -41,7 +41,8 @@
 工厂类: 
 
 
-Facade 模式:
+# 设计模式
+## Facade 模式:
 
         (1). 门面提供一个统一的接口( unified interface ) 进行管理所有子系统.
         (2). 子系统的高级接口抽象 -> 所有在一个门面管理下的子系统都可以实现一个抽象接口( unified interface ).
@@ -49,11 +50,21 @@ Facade 模式:
 [FacadePattern 代码参考](https://github.com/iluwatar/java-design-patterns/tree/master/facade)
 ![FacadePatttern](https://github.com/qiongweirengithub/studyRecord/blob/master/FacadePattern.png)
 
-Chain 模式:
+## Chain 模式:
 
         (1). 对于同一个请求(command objects), 可以进行链式handler(processing objects)进行处理, 直到被某一个handler处理结束.
 [Chain 代码设计](https://github.com/iluwatar/java-design-patterns/tree/master/chain)
 ![ChainOfResponsibility](https://github.com/qiongweirengithub/studyRecord/blob/master/responsibilityChain.png)
   
-   
- 
+  
+## 回调模式
+   核心思想: 通过接口来调用服务.
+   1. 同步调用, 阻塞式回调, 同步等被调用放返回.
+   2. 回调, 一种双向调用模式，也就是说，被调用方在接口被调用时也会调用对方的接口；
+   3. 异步调用, A调用B,B通过接口反调用A提供的接口.
+   JdbcTemplate  ->  模板模式+回调模式
+   https://blog.csdn.net/c275046758/article/details/51509218
+
+## factory-kit 
+     
+
