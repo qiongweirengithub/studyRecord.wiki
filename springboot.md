@@ -9,4 +9,4 @@ http://www.ityouknow.com/
 [eurekaServer](https://blog.csdn.net/fxq8866/article/details/76934014)
 [eurekaServer](http://www.ityouknow.com/springcloud/2017/05/10/springcloud-eureka.html)
 
-[EurekaClient](http://blog.didispace.com/springcloud1/)
+[EurekaClient-server](https://blog.csdn.net/forezp/article/details/69696915)
