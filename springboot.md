@@ -10,3 +10,5 @@ http://www.ityouknow.com/
 [eurekaServer](http://www.ityouknow.com/springcloud/2017/05/10/springcloud-eureka.html)
 
 [EurekaClient-server](https://blog.csdn.net/forezp/article/details/69696915)
+
+[sringcloud 五大神器](https://www.cnblogs.com/ilinuxer/p/6580998.html)
