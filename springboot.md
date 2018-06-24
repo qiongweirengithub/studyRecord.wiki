@@ -14,3 +14,5 @@ http://www.ityouknow.com/
 [sringcloud 五大神器](https://www.cnblogs.com/ilinuxer/p/6580998.html)
 
 [Feign源码分析](https://blog.csdn.net/forezp/article/details/73480304)
+
+[项目教程系列](https://blog.csdn.net/forezp/article/details/70148833)
