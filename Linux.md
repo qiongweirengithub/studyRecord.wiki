@@ -1,0 +1,23 @@
+top  
+
+top -Hp pid                   ->  查询pid程序的详情
+
+vim /proc/sys/vm/swappiness   ->   查询swap设置
+
+swap -s                       ->   查看swap分区挂载位置
+
+swapoff  /dev/sda3            ->   关闭swap, 会将swap内存迁移至内存,一定保证内存大小大于swap
+
+swapon /dev/sda3              ->   开启swap
+
+
+sudo swapoff -a
+sudo swapon -a
+
+
+cat /etc/sysctl.conf          ->   查询系统整体的配置
+
+
+sudo -u tomcat jstack 6836    ->   6836为
+
+
