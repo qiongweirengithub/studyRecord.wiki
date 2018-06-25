@@ -65,6 +65,13 @@
    JdbcTemplate  ->  模板模式+回调模式
    https://blog.csdn.net/c275046758/article/details/51509218
 
+## async-method-invocation(异步方法调用) 
+   使用场景 : 
+      1. 服务执行时间很长.
+      2. 同时会启动多个服务或者任务.
+   
+     
+
 ## factory-kit 
      
 
