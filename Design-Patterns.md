@@ -66,11 +66,31 @@
    https://blog.csdn.net/c275046758/article/details/51509218
 
 ## async-method-invocation(异步方法调用) 
-   使用场景 : 
+   
+    使用场景 : 
       1. 服务执行时间很长.
       2. 同时会启动多个服务或者任务.
-   
+      3. 具体实例 : FutureTask, CompletableFuture and ExecutorService (Java), 分析见下面的链接
+![异步回调模式架构](https://github.com/qiongweirengithub/studyRecord/blob/master/async-method-invocation.png)
+[详见线程中的Future章节](https://github.com/qiongweirengithub/studyRecord/wiki/Threads)
      
+
+## balking pattern
+
+    1. 不需要执行时就不执行(也不阻塞,直接返回)
+    2. 类需要控制状态字段
+
+## Guarded Suspension Pattern
+   
+    1. 执行时判断状态(阻塞等待)
+    2. 类需要控制状态字段
+
+## Double Checked Locking Pattern
+
+
+## bridge
+
+[桥接模式实例](http://www.jasongj.com/design_pattern/bridge/)
 
 ## factory-kit 
      
