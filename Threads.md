@@ -391,8 +391,39 @@ class Consumer {
 
 
 # 线程之 Future 框架设计分析 
+## Future与Future实现
+![Future与FutureTask](https://github.com/qiongweirengithub/studyRecord/blob/master/FutureTaskStruct.png)
+
+## FutureTask 分析
+
+   FutureTask的状态 : 
+
+![status](https://github.com/qiongweirengithub/studyRecord/blob/master/FutureTaskStates2.png)
+
+### 状态流转函数-> run():
+
+    new： 新建一个FutureTask实例时的状态
+    completing： 该任务（FutureTask对象被执行，调用run()方法）被执行，run()方法执行完之后的状态
+    normal： run()方法，正常执行完
+    exceptional： run()方法，抛出异常
+    cancelled： 调用任务的cancel(false)方法
+    interrupting： 调用任务的cancel(true)方法的中间状态，后续讲解与interruputed的不同
+    interrupted： 调用cacel(true)方法时，中断执行任务的线程
+    作者：逍遥无极
+    链接：https://www.jianshu.com/p/36f8f3b8ee55
+    來源：简书
+    
+![status](https://github.com/qiongweirengithub/studyRecord/blob/master/FutureTaskStates.png)
 
 
+##  Executor(执行器) -> Future如何与Callable关联
+  
+    1. Future接口的实现是FutureTask
+    2. callable 通过 Executor进行封装产生FutureTask
+    3. 以及封装过程
+![relationship](https://github.com/qiongweirengithub/studyRecord/blob/master/Future%26Executor.png)
+![wrapCallable](https://github.com/qiongweirengithub/studyRecord/blob/master/AbstractExecutorService%23submit.png)
+    
 
 
 
