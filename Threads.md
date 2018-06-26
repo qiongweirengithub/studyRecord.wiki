@@ -412,7 +412,8 @@ class Consumer {
     作者：逍遥无极
     链接：https://www.jianshu.com/p/36f8f3b8ee55
     來源：简书
-    
+[Future分析博客](https://www.jianshu.com/p/36f8f3b8ee55)
+ 
 ![status](https://github.com/qiongweirengithub/studyRecord/blob/master/FutureTaskStates.png)
 
 
@@ -424,6 +425,8 @@ class Consumer {
 ![relationship](https://github.com/qiongweirengithub/studyRecord/blob/master/Future%26Executor.png)
 ![wrapCallable](https://github.com/qiongweirengithub/studyRecord/blob/master/AbstractExecutorService%23submit.png)
     
+
+## guava FutureListener  ->  Future接口的另一个实现.
 
 
 
