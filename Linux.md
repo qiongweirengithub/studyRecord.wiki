@@ -20,4 +20,7 @@ cat /etc/sysctl.conf          ->   查询系统整体的配置
 
 sudo -u tomcat jstack 6836    ->   6836为
 
+远程登录windows服务器 : 
+  
+   rdesktop  -r clipboard:PRIMARYCLIPBOARD -r sound:local -r disk:h=/home/qunar-qw/Downloads  10.90.53.131
 
