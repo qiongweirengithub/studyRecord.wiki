@@ -88,12 +88,14 @@
 ## Double Checked Locking Pattern
 
 
-## bridge
+## bridge (柄体(Handle and Body)模式)
 
      1. 一个整体 存在 不同维度属性(手表-表链,电脑-品牌, 人-兴趣)
      2. 通过桥接模式组合不同维度的属性, 替代继承(继承会造成膨胀).
+     3. 实际使用的例子 : JDBC的DriverManage去把对象注入在抽象接口当中
 ![BridgePattern](https://github.com/qiongweirengithub/studyRecord/blob/master/BridgePattern.png)
 [桥接模式实例](http://www.jasongj.com/design_pattern/bridge/)
+[详细分析](https://www.oschina.net/question/1435262_140274)
 
 ## factory-kit 
      
