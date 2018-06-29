@@ -17,3 +17,8 @@ http://www.ityouknow.com/
 [Feign源码分析](https://blog.csdn.net/forezp/article/details/73480304)
 
 [项目教程系列](https://blog.csdn.net/forezp/article/details/70148833)
+
+
+
+[JWT](https://github.com/jwtk/jjwt)
+[JWT](https://blog.csdn.net/memmsc/article/details/78122931)
