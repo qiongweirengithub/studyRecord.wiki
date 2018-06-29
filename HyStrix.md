@@ -28,5 +28,7 @@
 ![Future](https://github.com/qiongweirengithub/studyRecord/blob/master/HystrixFuture.png)
 
      
+## 好文 : 
+[业务场景分析](https://segmentfault.com/a/1190000005988895)
        
  
