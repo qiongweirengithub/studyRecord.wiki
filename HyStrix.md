@@ -23,6 +23,7 @@
 
 # Hystrix 工作原理
 [Hystrix工作原理](https://github.com/Netflix/Hystrix/wiki/How-it-Works)
+[Hystrix工作原理](https://www.jianshu.com/p/e07661b9bae8)
 
 # Hystrix 特性
 ![Future](https://github.com/qiongweirengithub/studyRecord/blob/master/HystrixFuture.png)
