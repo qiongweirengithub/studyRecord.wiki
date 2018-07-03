@@ -128,18 +128,30 @@ CQRS : command-query-responsibility-segregation
       2. 任何一个对象的方法可以分为两大类：
           (1). 命令操作, 不返回任何结果(void)，但会改变对象的状态。
           (2). 查询操作, 返回结果, 不改变系统的状态.
+![CQRS](https://github.com/qiongweirengithub/studyRecord/blob/master/cqrs%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E7%B1%BB%E5%9B%BE%E8%AE%BE%E8%AE%A1.png)
 
 [标准示例](https://github.com/iluwatar/java-design-patterns/tree/master/cqrs)     
 
 [读写分离架构分析与实现](http://www.cnblogs.com/yangecnu/p/Introduction-CQRS.html)
 
-# docrate (wrapper) 
+# decorator (wrapper) 
+![decorator-pattern](https://github.com/qiongweirengithub/studyRecord/blob/master/docrete-pattern.jpg)
+# delegation
 
-    
+    1. 一个接口定义一个对象的职能
+    2. 代理通过引入一个对象实现上述接口.
+    3. 通过代理 使用接口定义的功能
+
+![delegation](https://github.com/qiongweirengithub/studyRecord/blob/master/delegation-pattern.png)
+
+# event-aggregator (事件聚合模式)
+   
+    1. 一个Object需要监听很多的事件.
+    2. 
 
 
 # data-bus
-
+![date-bus](https://github.com/qiongweirengithub/studyRecord/blob/master/data-bus-pattern.png)
 
 ## factory-kit 
      
