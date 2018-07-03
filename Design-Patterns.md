@@ -97,6 +97,25 @@
 [桥接模式实例](http://www.jasongj.com/design_pattern/bridge/)
 [详细分析](https://www.oschina.net/question/1435262_140274)
 
+
+# command
+   
+    使用场景: 
+      1. 调用过程复杂, 或者多次调用
+      2. 调用前后需要对参数进行处理
+      3. 调用前后的额外处理(日志,监控,缓存,历史记录等等)
+
+    使用效果: 
+      1. command对象调用的操作 与 实际执行操作的对象 进行解耦合.
+      2. command对象可以进行扩展
+
+![Invoker](https://github.com/qiongweirengithub/studyRecord/blob/master/Invoker.png)   
+
+##框架示例: 
+      1. Hystrix 典型的命令模式
+
+[示例](http://www.cnblogs.com/devinzhang/archive/2012/01/06/2315235.html)
+
 ## factory-kit 
      
 
