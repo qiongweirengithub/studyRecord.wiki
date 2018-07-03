@@ -109,6 +109,10 @@
       1. command对象调用的操作 与 实际执行操作的对象 进行解耦合.
       2. command对象可以进行扩展
 
+    问题 : 
+      1. 每次都需要新的 concreteCommand, 因为每一个command都有一个reveiver
+         可以通过线程池进行隔离(Hystrix)
+
 ![Invoker](https://github.com/qiongweirengithub/studyRecord/blob/master/Invoker.png)   
 
 ##框架示例 (https://github.com/Netflix/Hystrix/wiki/How-To-Use#Asynchronous-Execution): 
