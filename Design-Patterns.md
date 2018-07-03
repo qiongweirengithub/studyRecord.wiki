@@ -119,9 +119,26 @@
       1. Hystrix 典型的命令模式
 
 [标准示例](https://github.com/iluwatar/java-design-patterns/tree/master/command)
+
 [示例](http://www.cnblogs.com/devinzhang/archive/2012/01/06/2315235.html)
 
+CQRS : command-query-responsibility-segregation
 
+      1. 命令-查询-职责分离模式
+      2. 任何一个对象的方法可以分为两大类：
+          (1). 命令操作, 不返回任何结果(void)，但会改变对象的状态。
+          (2). 查询操作, 返回结果, 不改变系统的状态.
+
+[标准示例](https://github.com/iluwatar/java-design-patterns/tree/master/cqrs)     
+
+[读写分离架构分析与实现](http://www.cnblogs.com/yangecnu/p/Introduction-CQRS.html)
+
+# docrate (wrapper) 
+
+    
+
+
+# data-bus
 
 
 ## factory-kit 
