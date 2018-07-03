@@ -111,10 +111,14 @@
 
 ![Invoker](https://github.com/qiongweirengithub/studyRecord/blob/master/Invoker.png)   
 
-##框架示例: 
+##框架示例 (https://github.com/Netflix/Hystrix/wiki/How-To-Use#Asynchronous-Execution): 
       1. Hystrix 典型的命令模式
 
+[标准示例](https://github.com/iluwatar/java-design-patterns/tree/master/command)
 [示例](http://www.cnblogs.com/devinzhang/archive/2012/01/06/2315235.html)
+
+
+
 
 ## factory-kit 
      
