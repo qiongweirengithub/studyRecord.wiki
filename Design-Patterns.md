@@ -146,8 +146,10 @@ CQRS : command-query-responsibility-segregation
 
 # event-aggregator (事件聚合模式)
    
-    1. 一个Object需要监听很多的事件.
-    2. 
+    1. 如果一个系统中的Object需要监听很多的事件就会大大增加系统的复杂性. 监听者需要以一个找注册器.
+    2. Event Aggregator 负责管理所有事件的注册, 
+    3. 所有的事件关系都由Event Aggregator管理.
+
 
 
 # data-bus
