@@ -429,5 +429,6 @@ class Consumer {
 ## guava FutureListener  ->  Future接口的另一个实现.
 
 
-
+# sun.misc.Unsafe
+[Unsafe 操作](http://www.cnblogs.com/mickole/articles/3757278.html)
 
