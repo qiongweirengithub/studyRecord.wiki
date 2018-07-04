@@ -16,10 +16,39 @@
 
      1.  UNSAFE = sun.misc.Unsafe.getUnsafe();
 
+## 相关操作 : 
+
+     1. put*() / get*
+     2. *Memory*()
+     3. compareAndSwap*()
+     4. park() / unpark()             -> 当前线程是否挂起(可以参数指定时间)
+     5. getAndAdd() / getAndSet()
+     6. monitorEnter(Object) / monitorExit(object)    -> 提供对sychronized的支持
+
+    注释: 
+       park将一个线程进行挂起是通过park方法实现的，调用 park后，线程将一直阻塞直到超时或者中断等条件出现.
+       unpark可以终止一个挂起的线程，使其恢复正常.
+       整个并发框架中对线程的挂起操作被封装在 LockSupport类中， 但最终都调用了Unsafe.park()方法
+
+
 ## 常用函数: 
  
     1. UNSAFE.putObject(this, itemOffset, item);
     2. UNSAFE.compareAndSwapInt()
+
+[博客](https://www.cnblogs.com/suxuan/p/4948608.html)
+
+
+# concurrent
+![add](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-add.png)
+
+![offer](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-offer.png)
+
+![forloop](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-forloop.png)
+
+![unsafemanage](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-unsafemanage.png)
+
+
 
 
 
