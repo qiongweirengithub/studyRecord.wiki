@@ -39,7 +39,8 @@
 [博客](https://www.cnblogs.com/suxuan/p/4948608.html)
 
 
-# concurrent
+# concurrentLikedQueue
+
 ![add](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-add.png)
 
 ![offer](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-offer.png)
@@ -47,6 +48,9 @@
 ![forloop](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-forloop.png)
 
 ![unsafemanage](https://github.com/qiongweirengithub/studyRecord/blob/master/concurrentLinkedQueue-unsafemanage.png)
+
+
+# AQS
 
 
 
