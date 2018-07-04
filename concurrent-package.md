@@ -52,7 +52,10 @@
 
 # AQS
 
+    1. AQS只是一个框架，具体资源的获取/释放方式交由自定义同步器去实现吗
+    2. AQS这里只定义了一个接口，具体资源的获取交由自定义同步器去实现了（通过state的get/set/CAS控制资源的访问）
 
-
+![AQS框架原理分析](https://github.com/qiongweirengithub/studyRecord/blob/master/AQSfunction.png)
+[博客源码原理分析](http://www.cnblogs.com/waterystone/p/4920797.html)
 
 
