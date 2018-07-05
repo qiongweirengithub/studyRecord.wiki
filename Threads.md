@@ -428,6 +428,29 @@ class Consumer {
 
 ## guava FutureListener  ->  Future接口的另一个实现.
 
+## 封装适合自己使用的 userdefineFuture, userdefinedExecutor, userdefinedCallerble
+
+    1. UserdefinedCallable extend Calleble {
+        ...
+        @overrite
+        V callble() { pre(), .., after()}
+      }
+
+    3. UserdefinedFuture extend DefinedFuture implments Future {
+          @overwrite get() {pre(), ..., after()}
+      }
+
+    2. UserdefinedExecutor implmemnts Excutors {
+        private final ExecutorService impl;
+        UserdefinedExecutor(Executors){impl=Executors}
+      
+        @overwrite ...
+        UserdefinedFuture = submit(Callble) {return wrap(callble)} 
+        .....
+      }
+
+    
+
 
 # sun.misc.Unsafe
 [Unsafe 操作](http://www.cnblogs.com/mickole/articles/3757278.html)
