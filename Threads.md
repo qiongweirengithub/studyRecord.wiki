@@ -1,3 +1,10 @@
+# Thread & ThreadLocal & threadPool
+
+![关系图](https://github.com/qiongweirengithub/studyRecord/blob/master/Thread-threadLocal-ThreadPool.png)
+
+
+
+
 # 线程
 
     线程状态 : 
