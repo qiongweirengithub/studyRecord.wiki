@@ -1,4 +1,4 @@
-[理论基础与本质](http://bigbully.github.io/Dapper-translation/v)
+[理论基础与本质](http://bigbully.github.io/Dapper-translation)
 
 [架构分析]（https://www.jianshu.com/p/e07661b9bae8 ）
 
