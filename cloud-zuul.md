@@ -1,5 +1,46 @@
 [zuul](https://www.cnblogs.com/small-k/p/8137943.html)
 
+[配置详解-细读](https://www.cnblogs.com/sstone/p/7283480.html)
+   
+    1. 设置 zuul.prefix 可以为所有的匹配增加前缀, 例如 /api。 
+    2. 代理前缀默认会从请求路径中移除(通过 zuul.stripPrefix=false 可以关闭这个功能).
+```
+zuul:
+  routes:
+    auth:
+      path: /auth/**
+      url: http://localhost:8761/auth-service/
+
+    # 直接使用服务id ( point-service ) 进行关联
+    point-service:
+      path: /pointx/**               #                                   localhost:8800/pointx/search/point
+
+    point:
+      path: /search/point/**
+      serviceId: point-service
+      stripPrefix: false             # 增加这句, 不去掉前缀, 才行.. 一直404,  localhost:8800/search/point
+
+    point2:
+      path: /point/**
+      serviceId: point-service       # 去掉前缀                            localhost:8800/point/search/point
+
+
+    detail:
+      path: /search/detail/**
+      url: http://localhost:8812/search/detail
+    operation:
+      path: /operation/**
+      url: http://localhost:8761/operation-service/*
+
+#  ignored-services:
+#  ignored-headers:
+#  ignored-patterns:
+#  prefix:
+#  strip-prefix:
+
+
+```
+
 [权限](https://blog.csdn.net/qq_19301269/article/details/78920821)
 
 [性能测试]（http://blog.didispace.com/zuul-vs-nginx-performance/） 
