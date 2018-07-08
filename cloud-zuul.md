@@ -1,6 +1,7 @@
 [zuul](https://www.cnblogs.com/small-k/p/8137943.html)
 
 [配置详解-细读](https://www.cnblogs.com/sstone/p/7283480.html)
+
 [配置详解](https://www.cnblogs.com/xifenglou/p/8623548.html)
    
     1. 设置 zuul.prefix 可以为所有的匹配增加前缀, 例如 /api。 
@@ -58,6 +59,9 @@ zuul:
 
 
 ```
+# Filter
+   
+[Filter使用与接口](https://blog.csdn.net/u011820505/article/details/79373594)
 
 [权限](https://blog.csdn.net/qq_19301269/article/details/78920821)
 
