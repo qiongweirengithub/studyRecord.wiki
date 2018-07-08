@@ -65,6 +65,11 @@ zuul:
    
 [Filter使用与接口](https://blog.csdn.net/u011820505/article/details/79373594)
 
+# 隔离性能提升与测试
+
+[隔离性能测试](https://mp.weixin.qq.com/s/ESNDwnaMjgV8IPi9yHVHBw)
+
+
 [权限](https://blog.csdn.net/qq_19301269/article/details/78920821)
 
 [性能测试]（http://blog.didispace.com/zuul-vs-nginx-performance/） 
