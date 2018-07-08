@@ -1,9 +1,27 @@
 [zuul](https://www.cnblogs.com/small-k/p/8137943.html)
 
 [配置详解-细读](https://www.cnblogs.com/sstone/p/7283480.html)
+[配置详解](https://www.cnblogs.com/xifenglou/p/8623548.html)
    
     1. 设置 zuul.prefix 可以为所有的匹配增加前缀, 例如 /api。 
     2. 代理前缀默认会从请求路径中移除(通过 zuul.stripPrefix=false 可以关闭这个功能).
+    3. websocket无法进行拦截， 需要实现过滤器
+    4. 可以通过
+
+```
+ApplicationConfiguration.java
+@Bean
+public PatternServiceRouteMapper serviceRouteMapper() {
+    return new PatternServiceRouteMapper(
+        "(?<name>^.+)-(?<version>v.+$)",
+        "${version}/${name}");
+}
+
+(name)-(version)
+
+这个意思是说"myusers-v1"将会匹配路由"/v1/myusers/**". 
+```
+
 ```
 zuul:
   routes:
