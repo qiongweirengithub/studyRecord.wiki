@@ -1,17 +1,40 @@
 # 数据库连接关键词: 
-     Connection对象, Statement对象, PreparedStatement对象
-     如何通过Driver获取数据库链接, 
-        Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/test","root", "");  
-        PreparedStatement ps= con.prepareStatement("select * from orderitem o where o.itemid >?");  
-        // 设置参数,参数索引位置是从1开始（Hibernate参数索引位置是从0开始）  
-        ps.setInt(1, 10);//过滤itemid大于10的记录  
-        ResultSet rs = ps.executeQuery();  
+
+     1. Connection对象
+          (1). 直连: 
+               Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/test","root", "");  
+
+          (2). 数据库连接池
+               Connection con = dataSource.getConnection();
+
+     2. sql 语句
+
+     3. Statement接口                    -> 语句的执行, 所有的sql都是通过Statement执行的   
+           executeQuery(String);
+           executeUpdate(String);
+           execute(String, int);
+           executeQuery(String, String[]);
+
+           获取对象 stmt = conToUse.createStatement();
+
+     4. PreparedStatement接口             -> Statement增强版
+           ps.setInt(1, 10);
+
+     5. PreparedStatement 类
+        3,4接口的实现流程(基本是与服务器的通信过程)
+
+ 
 
 
 # JdbcTemplate:
-   封装上面的数据库连接执行过程, 与Datesource关联, 
 
-   提供的常用方法: query(string), update(), execute(), batchUpdate(), 
+   1. 封装上面的数据库连接执行过程, 与Datesource关联, 
+
+   2. 提供的常用方法: query(string), update(), execute(), batchUpdate(), 
+   
+   3. 源码执行流程 : 
+
+![JDBC](https://github.com/qiongweirengithub/studyRecord/blob/master/jdbc-query.png)
 
    简单用法: String sql = "UPDATE employees SET last_name = ? WHERE id = ?";  
         jdbcTemplate.update(sql, "Jack", 5);  
