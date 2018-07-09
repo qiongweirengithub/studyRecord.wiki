@@ -13,3 +13,5 @@
    
     4. ThreadSafeSupplier<T>           ->  Supplier<T> 的单例实现 
 
+## Suppliers 使用示例
+[使用示例](https://segmentfault.com/a/1190000004541657)
