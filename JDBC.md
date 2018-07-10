@@ -1,16 +1,17 @@
 # 数据库连接关键词: 
 
-     1. Connection接口协议, 定义数据库链接支持的操作
+     1. Connection接口协议, 定义数据库链接支持的操作(java.sql.Connection)
           (1). 直连: 
                Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/test","root", "");  
 
           (2). 数据库连接池
                Connection con = dataSource.getConnection();
 
-     2.  Datasource接口协议, 定义数据库连接池支持的操作
+     2.  Datasource接口协议, 定义数据库连接池支持的操作(javax.sql.DataSource)
             getconnection();
 
-     3.  Statement接口协议, 定义Statement支持的操作       -> 语句的执行, 所有的sql都是通过Statement执行的   
+     3.  Statement接口协议, 定义Statement支持的操作(java.sql.Statment)
+          语句的执行, 所有的sql都是通过Statement执行的   
            executeQuery(String);
            executeUpdate(String);
            execute(String, int);
@@ -18,36 +19,42 @@
 
            获取对象 stmt = conToUse.createStatement();
 
-     4. PreparedStatement接口协议                      -> Statement增强版
+     4. PreparedStatement接口协议(java.sql.PreparedStatement)                     
+           Statement增强版
            ps.setInt(1, 10);
 
-     5. PreparedStatement 类
+     5. PreparedStatement 类(com.mysql.jdbc.PreparedStatement, mysql-connector-java包)
         3,4接口的实现流程(基本是与服务器的通信过程)
 
-     6. resultset接口协议, 定义数据返回结果的解析
+     6. resultset接口协议, 定义数据返回结果的解析(java.sql.resultset)
             Object get**()接口;
   
 
 
-# JdbcTemplate:
+## JdbcTemplate执行流程:
 
-   1. 封装上面的数据库连接执行过程, 与Datesource关联, 
-
-   2. 提供的常用方法: query(string), update(), execute(), batchUpdate(), 
-   
-   3. 源码执行流程 : 
-
+   1. 关联 datesource. (实现了datasource接口的即可, 所以可以自动以datasource) 
+   2. 通过 datasource提供的接口获取链接
+   3. 通过 connection提供的接口生成statement对象
+   4. 通过 Statement 对象执行sql
+## 典型源码执行流程 : 
 ![JDBC](https://github.com/qiongweirengithub/studyRecord/blob/master/jdbc-query.png)
 
-   简单用法: String sql = "UPDATE employees SET last_name = ? WHERE id = ?";  
-        jdbcTemplate.update(sql, "Jack", 5);  
 
-源码: public int update(String sql, PreparedStatementSetter pss) throws DataAccessException {
-        return this.update((PreparedStatementCreator)(new JdbcTemplate.SimplePreparedStatementCreator(sql)),(PreparedStatementSetter)pss);
-    }
+## jdbctemplate提供的方法:
+
+   1. 提供的常用方法: query(string), update(), execute(), batchUpdate(), 
+   
+   2. 简单用法: 
+        (1). String sql = "UPDATE employees SET last_name = ? WHERE id = ?";  
+        (2). jdbcTemplate.update(sql, "Jack", 5);  
+
 ![process](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplateProcesing.png)
 
-* **DataSourceUtils.getConnection()它首先查看当前是否存在事务管理上下文，并尝试从事务管理上下文获取连接，如果获取失败，直接从数据源中获取连接。在获取连接后，如果当前拥有事务上下文，则将连接绑定到事务上下文中。**
+
+### DataSourceUtils.getConnection()
+     它首先查看当前是否存在事务管理上下文，并尝试从事务管理上下文获取连接，如果获取失败，直接从数据源中获取连接。
+     在获取连接后，如果当前拥有事务上下文，则将连接绑定到事务上下文中。**
 
 ![jdbctemplate](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplate.png)
 
