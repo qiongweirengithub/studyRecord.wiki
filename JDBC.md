@@ -23,13 +23,16 @@
            Statement增强版
            ps.setInt(1, 10);
 
-     5. PreparedStatement 类(com.mysql.jdbc.PreparedStatement, mysql-connector-java包)
-        3,4接口的实现流程(基本是与服务器的通信过程)
-
-     6. resultset接口协议, 定义数据返回结果的解析(java.sql.resultset)
+     5. resultset接口协议, 定义数据返回结果的解析(java.sql.resultset)
             Object get**()接口;
   
+# 核心-驱动
 
+   1. com.mysql.jdbc.PreparedStatement, mysql-connector-java包
+   2. PreparedStatement 类
+        3,4接口的实现流程(基本是与服务器的通信过程)
+   3. 所以实现了Statment的实现类, 最终都是由上述驱动实际与数据库通信的
+      (相当于代理上述驱动实现实际的通信流程)
 
 ## JdbcTemplate执行流程:
 
