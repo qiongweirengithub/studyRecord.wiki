@@ -1,15 +1,16 @@
 # 数据库连接关键词: 
 
-     1. Connection对象
+     1. Connection接口协议, 定义数据库链接支持的操作
           (1). 直连: 
                Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/test","root", "");  
 
           (2). 数据库连接池
                Connection con = dataSource.getConnection();
 
-     2. sql 语句
+     2.  Datasource接口协议, 定义数据库连接池支持的操作
+            getconnection();
 
-     3. Statement接口                    -> 语句的执行, 所有的sql都是通过Statement执行的   
+     3.  Statement接口协议, 定义Statement支持的操作       -> 语句的执行, 所有的sql都是通过Statement执行的   
            executeQuery(String);
            executeUpdate(String);
            execute(String, int);
@@ -17,13 +18,15 @@
 
            获取对象 stmt = conToUse.createStatement();
 
-     4. PreparedStatement接口             -> Statement增强版
+     4. PreparedStatement接口协议                      -> Statement增强版
            ps.setInt(1, 10);
 
      5. PreparedStatement 类
         3,4接口的实现流程(基本是与服务器的通信过程)
 
- 
+     6. resultset接口协议, 定义数据返回结果的解析
+            Object get**()接口;
+  
 
 
 # JdbcTemplate:
