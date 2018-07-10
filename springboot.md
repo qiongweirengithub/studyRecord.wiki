@@ -1,3 +1,11 @@
+# annotation
+ 
+   1. @ConfigurationProperties()
+   2. @Bean
+   3. @ConditionalOnProperty(value = "spring.sleuth.log.slf4j.enabled", matchIfMissing = true)
+   4. @ConditionalOnBean(CurrentTraceContext.class)
+
+
 https://www.cnblogs.com/wmyskxz/p/9010832.html
 
 http://www.ityouknow.com/springboot/2016/01/06/springboot(%E4%B8%80)-%E5%85%A5%E9%97%A8%E7%AF%87.html
