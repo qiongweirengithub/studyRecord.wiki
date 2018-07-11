@@ -68,6 +68,9 @@ http://www.ityouknow.com/
 [JWT](https://github.com/jwtk/jjwt)
 [JWT](https://blog.csdn.net/memmsc/article/details/78122931)
 
+[分布式定时任务](https://my.oschina.net/u/267941/blog/1606056)
+[分布式定时任务](https://blog.csdn.net/u014296316/article/details/80072366)
+
 
 [Spring boot2.0遇到的坑](https://blog.csdn.net/qq_36752632/article/details/79497130)
 [zipbin执行jar项目（2.0不支持zipkin注释）](https://zipkin.io/pages/quickstart.html)
