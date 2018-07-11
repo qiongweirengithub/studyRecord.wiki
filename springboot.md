@@ -6,10 +6,14 @@
    4. @ConditionalOnBean(CurrentTraceContext.class)
 
    5. @Target(ElementType.TYPE)
+
       @Retention(RetentionPolicy.RUNTIME)
+
       @Import(SchedulingConfiguration.class)
+
       @Documented
-     public @interface EnableScheduling {
+
+      public @interface EnableScheduling {
 
      }
 
