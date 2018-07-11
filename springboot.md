@@ -5,6 +5,13 @@
    3. @ConditionalOnProperty(value = "spring.sleuth.log.slf4j.enabled", matchIfMissing = true)
    4. @ConditionalOnBean(CurrentTraceContext.class)
 
+   5. @Target(ElementType.TYPE)
+      @Retention(RetentionPolicy.RUNTIME)
+      @Import(SchedulingConfiguration.class)
+      @Documented
+     public @interface EnableScheduling {
+
+     }
 
 https://www.cnblogs.com/wmyskxz/p/9010832.html
 
