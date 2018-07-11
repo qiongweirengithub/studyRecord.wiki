@@ -19,6 +19,7 @@
 
 ```
 /**
+ * 调用方法 : @Import(MyBeanPostProcessor.class)
  * 预处理所有spring的bean, 实现接口 
  * @see BeanPostProcessor
  * @author qunar-qw
