@@ -17,6 +17,31 @@
 
      }
 
+```
+/**
+ * 预处理所有spring的bean, 实现接口 
+ * @see BeanPostProcessor
+ * @author qunar-qw
+ * @date 18-7-11
+ */
+public class MyBeanPostProcessor implements BeanPostProcessor {
+
+    private static final Logger logger = LoggerFactory.getLogger(MyBeanPostProcessor.class);
+    
+    @Nullable @Override public Object postProcessBeforeInitialization(Object bean, String beanName)
+            throws BeansException {
+        logger.info("=========Post process beans:{}", beanName);
+        return bean;
+    }
+
+    @Nullable @Override public Object postProcessAfterInitialization(Object bean, String beanName)
+            throws BeansException {
+        return null;
+    }
+}
+
+
+```
 https://www.cnblogs.com/wmyskxz/p/9010832.html
 
 http://www.ityouknow.com/springboot/2016/01/06/springboot(%E4%B8%80)-%E5%85%A5%E9%97%A8%E7%AF%87.html
