@@ -13,9 +13,10 @@
 
       @Documented
 
-      public @interface EnableScheduling {
+      public @interface EnableScheduling {}
+     
 
-     }
+      @Async  
 
 ```
 /**
