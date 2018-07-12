@@ -48,6 +48,10 @@
 
    生产消费模型 FIFO
 
+![transferqueue-node](https://github.com/qiongweirengithub/studyRecord/blob/master/LinkedTransfer-Node.png)
+
+![transferStruct](https://github.com/qiongweirengithub/studyRecord/blob/master/TransferQueue-struct.png)
+
 ## LinkedBlockingDeque
 
 
