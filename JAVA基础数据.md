@@ -41,3 +41,13 @@
 # 设计模式: 
 ![迭代器模式](https://github.com/qiongweirengithub/studyRecord/blob/master/IteratorPattern)
 
+
+
+# Queue
+## LinkedTransferQueue 
+
+   生产消费模型 FIFO
+
+## LinkedBlockingDeque
+
+
