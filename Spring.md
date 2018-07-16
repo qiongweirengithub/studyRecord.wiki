@@ -1,3 +1,20 @@
+# spring 框架
+
+![FrameWork](https://github.com/qiongweirengithub/studyRecord/blob/master/spring_framework.gif)
+
+```
+BeanFactory 接口
+    . HierarchicalBeanFactory extends BeanFactory{}
+    . root interface for bean container
+    . spring 的 DI 就是通过BeanFactory接口实现的.
+    . bean的加载方式 : xml配置读取,  @bean注释,  
+    . bean 层级查找, 子接口实现 -> 父接口实现,
+    . beanFactory的实现 应当实现 所有bean 生命管理周期的 接口.
+    . bean标准的初始化方法和顺序 :
+      
+ 
+```
+
 # spring 接口汇总
 ```
     1. ApplicationContextAware
@@ -8,7 +25,12 @@
 ```
     1. AnnotationUtils.getAnnotation()
 ```
+# spring 容器
 
+```
+ApplicationContext
+
+```
 
 ## ApplicationContextAware 
 
