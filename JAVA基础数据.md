@@ -31,7 +31,16 @@
 
 [元数据博客](https://www.cnblogs.com/liuyonglong/p/3567786.html)
 
-                
+      
+# Method
+  ```
+    getAnnotation(AnnotationType)
+    getDeclaredAnnotations();
+    getDeclaringClass();
+    getParameterTypes();
+    invoke(Object obj, Object... args);
+    Annotation[][] getParameterAnnotations()
+  ```        
 # iterator
   
        踩坑过程: 
