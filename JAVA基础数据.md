@@ -1,5 +1,6 @@
 # 元数据(meta-data)
 
+```
      1. 简述 : 
         (1)描述数据的数据, 添加到程序的 类,方法, 包 上的额外信息, 对数据进行描述. 
 
@@ -22,14 +23,11 @@
 
      5. 元注解(注解的注解)
         (1). @Retention
-                RetentionPolicy.SOURCE：指定注解只保留在源文件当中。
-
- 　　　　        RetentionPolicy.CLASS：指定注解只保留在class文件中。(缺省)
-
-  　　　　       RetentionPolicy.RUNTIME：指定注解可以保留在程序运行期间。
-
+             1_. RetentionPolicy.SOURCE：指定注解只保留在源文件当中。
+ 　　　　     2_. RetentionPolicy.CLASS：指定注解只保留在class文件中。(缺省)
+  　　　　    3_. RetentionPolicy.RUNTIME：指定注解可以保留在程序运行期间。
         (2). @Target
-
+```
 
 [元数据博客](https://www.cnblogs.com/liuyonglong/p/3567786.html)
 
