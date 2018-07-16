@@ -1,6 +1,21 @@
-# ApplicationContextAware 实现这个接口, 根据 Class(或者bean的name) 从 spring的获取对应 的 bean
+# spring 接口汇总
+```
+    1. ApplicationContextAware
+    2. ApplicationListener
+    
+```
+# spring 工具类
+```
+    1. AnnotationUtils.getAnnotation()
+```
+
+
+## ApplicationContextAware 
 
 ```
+/**
+**实现这个接口, 根据 Class(或者bean的name) 从 spring的获取对应 的 bean
+*/
 package com.qunar.flight.pifa.b2b.context;
 import org.apache.commons.lang3.Validate;
 import org.springframework.beans.BeansException;
@@ -43,10 +58,12 @@ public class SpringContextHolder implements ApplicationContextAware {
 ```
 
 
-# ApplicationListener<ContextRefreshedEvent> 实现这个接口, 监听spring容器的所有bean是否都加载完毕
+## ApplicationListener<ContextRefreshedEvent> 
 
 ```
-
+/**
+* 实现这个接口, 监听spring容器的所有bean是否都加载完毕
+*/
 private void scheduledQmonitor(){
 
         ScheduledExecutorService scheduledTask = Executors.newSingleThreadScheduledExecutor();
