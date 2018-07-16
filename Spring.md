@@ -2,18 +2,27 @@
 
 ![FrameWork](https://github.com/qiongweirengithub/studyRecord/blob/master/spring_framework.gif)
 
+
+## 容器初始化
+![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/beanRgisterFlow.png)
+
+
+## BeanFactory 接口
 ```
-BeanFactory 接口
     . HierarchicalBeanFactory extends BeanFactory{}
     . root interface for bean container
     . spring 的 DI 就是通过BeanFactory接口实现的.
     . bean的加载方式 : xml配置读取,  @bean注释,  
     . bean 层级查找, 子接口实现 -> 父接口实现,
     . beanFactory的实现 应当实现 所有bean 生命管理周期的 接口.
-    . bean标准的初始化方法和顺序 :
-      
- 
+
 ```
+### bean标准的初始化方法和顺序 :
+![bean初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/BeanFactory-function.png)
+
+## bean 生命周期
+![](https://github.com/qiongweirengithub/studyRecord/blob/master/beanLife.png)
+
 
 # spring 接口汇总
 ```
