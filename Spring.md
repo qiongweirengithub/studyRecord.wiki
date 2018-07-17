@@ -20,6 +20,20 @@
 ### bean标准的初始化方法和顺序 :
 ![bean初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/BeanFactory-function.png)
 
+
+## spring ApplicationContext
+```
+   1. beanFactory 只支持简单的bean管理.
+   2. applicationContext 实现了
+      (1). beanFactory
+      (2). 发现特殊的bean, 比如实现了默写接口的bean, 
+      (3). 自动注册特殊用途的bean, 例如实现了下述三种接口 
+              1. BeanFactoryPostProcessor, 
+              2. BeanPostProcessor
+              3. ApplicationListener
+      (4). 
+```
+
 ## bean 生命周期
 ![](https://github.com/qiongweirengithub/studyRecord/blob/master/beanLife.png)
 
