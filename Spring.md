@@ -26,13 +26,34 @@
    1. beanFactory 只支持简单的bean管理.
    2. applicationContext 实现了
       (1). beanFactory
-      (2). 发现特殊的bean, 比如实现了默写接口的bean, 
-      (3). 自动注册特殊用途的bean, 例如实现了下述三种接口 
-              1. BeanFactoryPostProcessor, 
-              2. BeanPostProcessor
-              3. ApplicationListener
-      (4). 
+      (2). 自动注册特殊用途的bean, 例如实现了下述三种接口 
+              1. BeanFactoryPostProcessor, (bean 创建之前对bean properties修改, 例如scope等信息)
+              2. BeanPostProcessor,        (new bean instance创建之后, before bean initialization callbacks, 对bean进行操作).
+              3. ApplicationListener       (实现这个接口注册为 application event listeners.)
+              4. MessageSource  
+              5. ApplicationEventMulticaster(实现这个接口, 可以管理一些ApplicationListener)
+
+      (4). 通过 extend DefaultResourceLoader, 加载resource.
+      (5). 时间分发, publishEvent(ApplicationEvent event), 
+      (6). bean生命周期管理器 privat lifecycleProcessor
+
 ```
+### ApplicationContext 关键属性分析 :   
+```
+    private beanFactoryPostProcessors  -> list
+    private LifecycleProcessor         -> bean 生命周期管理器
+    ApplicationEventMulticaster        -> 时间分发器
+    Set<ApplicationListener>           -> 时间listener
+
+    close();                           -> LifecycleProcessor.close()
+    destroy();                         -> LifecycleProcessor.close()
+```
+### 执行流程
+
+![ApplicationContext](https://github.com/qiongweirengithub/studyRecord/blob/master/AbstractApplicationContext.png)
+
+![lifeCycle](https://github.com/qiongweirengithub/studyRecord/blob/master/InitBeanLifeCycle.png)
+
 
 ## bean 生命周期
 ![](https://github.com/qiongweirengithub/studyRecord/blob/master/beanLife.png)
