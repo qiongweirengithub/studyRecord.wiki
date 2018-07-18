@@ -52,6 +52,7 @@
       (4). 通过 extend DefaultResourceLoader, 加载resource.
       (5). 时间分发, publishEvent(ApplicationEvent event), 
       (6). bean生命周期管理器 privat lifecycleProcessor
+            -> Start all registered beans that implement Lifecycle and are not already running
 
 ```
 ### ApplicationContext 关键属性分析 :   
