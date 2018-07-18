@@ -5,9 +5,9 @@
 
 ## 容器初始化
 ### factory初始化
-![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/ApplicationContextInit.png)
+![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/beanRgisterFlowComplete.png)
 ### bean初始化
-![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/BeanFactory-process.png)
+![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/ApplicationContextInit.png)
 
 ## spring核心接口 
 ```
@@ -34,6 +34,7 @@
 ```
 ### bean标准的初始化方法和顺序 :
 ![bean初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/BeanFactory-function.png)
+![bean初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/beanLifeDetail.png)
 
 
 ## spring ApplicationContext
@@ -59,7 +60,6 @@
     private LifecycleProcessor         -> bean 生命周期管理器
     ApplicationEventMulticaster        -> 时间分发器
     Set<ApplicationListener>           -> 时间listener
-
     close();                           -> LifecycleProcessor.close()
     destroy();                         -> LifecycleProcessor.close()
 ```
