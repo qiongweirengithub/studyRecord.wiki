@@ -4,7 +4,10 @@
 
 
 ## 容器初始化
-![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/beanRgisterFlow.png)
+### factory初始化
+![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/ApplicationContextInit.png)
+### bean初始化
+![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/BeanFactory-process.png)
 
 ## spring核心接口 
 ```
