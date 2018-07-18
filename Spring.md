@@ -17,6 +17,7 @@
           InstantiationAwareBeanPostProcessorAdapter
           BeanPostProcessor
 ```
+[核心接口与bean流程分析](https://blog.csdn.net/ysjian_pingcx/article/details/8968591)
 
 ## BeanFactory 接口
 ```
