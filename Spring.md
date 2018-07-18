@@ -6,6 +6,17 @@
 ## 容器初始化
 ![容器初始化](https://github.com/qiongweirengithub/studyRecord/blob/master/beanRgisterFlow.png)
 
+## spring核心接口 
+```
+    自定义Person类，实现了
+          BeanFactoryAware, 
+          BeanNameAware,
+          InitializingBean,
+          DisposableBean接口：
+    spring 容器接口
+          InstantiationAwareBeanPostProcessorAdapter
+          BeanPostProcessor
+```
 
 ## BeanFactory 接口
 ```
