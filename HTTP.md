@@ -30,5 +30,14 @@
 [详解](https://www.jianshu.com/p/2710ed1e6b48)
 
 
+https://www.toutiao.com/api/pc/realtime_news/
 
+https://www.toutiao.com/api/pc/hot_gallery/
+
+https://www.toutiao.com/hot_words/
+
+作者文章
+https://www.toutiao.com/api/pc/media_hot/?media_id=6311316427
+
+https://www.toutiao.com/api/pc/feed/?category=news_tech&utm_source=toutiao&widen=1&max_behot_time=0&max_behot_time_tmp=0&tadrequire=true&as=A1356BE41B65267&cp=5B4B95A29667EE1&_signature=90b0owAArBedZrIUarE06PdG9L
 
