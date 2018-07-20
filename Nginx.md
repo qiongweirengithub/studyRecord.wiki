@@ -35,3 +35,14 @@
   
 
 [分析blog](http://blog.csdn.net/liujiyong7/article/details/20386455)
+
+
+
+
+https://blog.csdn.net/qwssd/article/details/53576387
+https://blog.csdn.net/wy757510722/article/details/75267431
+http://www.cnblogs.com/zengkefu/p/5814780.html
+https://blog.csdn.net/hguisu/article/details/8930668
+https://www.cnblogs.com/wanghetao/p/3934350.html
+
+
