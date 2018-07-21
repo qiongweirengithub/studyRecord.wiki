@@ -1,3 +1,42 @@
+# 架构
+```
+     1. master process  ->
+         (1). 管理worker进程 (fork worker进程， 向worker发信号, 监控worker, 异常处理)  
+         (1). 配置实时生效, 平滑升级， 服务重启, 日志修改
+         (2). 管理者交互(重启，刷新)
+         (3). listenefd 创建, socket文件句柄, 用来判断是否有事件发生
+
+     2. worker process
+         (1). 监听 listenfd, 有事件发生, 会抢占accept_mutex
+         (2). 
+
+     3. nginx 事件处理模型
+         (1). epool, select, ...
+
+     3. 配置原则   -> 
+         (1). woker 计算密集型(gzip, ssl)： 跟cpu核数相等. 打开的文件较多(小文件，进程最大打开文件限制), cpu核数相等. 
+         (2). 一般一个就够了.
+         (3). connection, 数值一般根据服务器性能和内存来制定, 以及后端服务支持的qps
+         (4). 缓存调优
+         (5). 限流配置
+         (6). 负载均衡配置        
+    
+     4. 内核配置： 
+         (1). 进程最大可打开文件个数 
+         (1). 最大socket个数
+         (1). socket 端口范围
+```
+# Nginx 配置详见
+```
+    默认配置 ： nginx.conf
+          1. 
+
+
+```
+
+[Nginx调优详解](https://www.cnblogs.com/tinywan/p/6943961.html)
+
+
 # 异常: 上传文件过大, nginx 500 InternalError
   ![nginxUploadBuffer](https://github.com/qiongweirengithub/studyRecord/blob/master/nginxUploadBufferError.png)
 
