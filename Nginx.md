@@ -29,7 +29,7 @@
 # Nginx 配置详见
 ```
     默认配置 ： nginx.conf
-          1. 
+https://www.cnblogs.com/knowledgesea/p/5175711.html          1. 
 
 
 ```
