@@ -20,6 +20,10 @@ https://www.cnblogs.com/kreo/p/4423362.html
 https://www.cnblogs.com/happyday56/p/3916388.html
 http://redisbook.readthedocs.io/en/latest/internal/rdb.html
 
+value数据结构 ：https://www.cnblogs.com/hjwublog/p/5639990.html
+
+字典： https://www.cnblogs.com/sfwtoms/p/3946554.html
+
 
 ```
 
