@@ -16,6 +16,9 @@
 
 
 https://blog.csdn.net/qq_14828239/article/category/7703664?orderby=UpdateTime
+https://www.cnblogs.com/kreo/p/4423362.html
+https://www.cnblogs.com/happyday56/p/3916388.html
+http://redisbook.readthedocs.io/en/latest/internal/rdb.html
 
 
 ```
