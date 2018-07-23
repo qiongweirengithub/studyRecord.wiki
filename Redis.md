@@ -7,4 +7,18 @@
 * 读: 110000, 写:80000
 * 单个操作是原子性的。多个操作也支持事务，即原子性
 
+## redis
+
+## 配置解读
+```
+   1. 配置文件必须要指定 ： # ./redis-server /path/to/redis.conf
+   2. 可以指定内存的大小
+
+
+https://blog.csdn.net/qq_14828239/article/category/7703664?orderby=UpdateTime
+
+
+```
+
+
 
