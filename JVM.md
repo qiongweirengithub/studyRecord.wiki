@@ -6,7 +6,7 @@
 
 # gc针对的空间
 
-# 
+# jconsole, jms, jstat
 
 
 # 启动参数 
