@@ -7,7 +7,9 @@
 # gc针对的空间
 
 # jconsole, jms, jstat
-
+```
+jstat -gc -t 31201 1s
+```
 
 # 启动参数 
 
