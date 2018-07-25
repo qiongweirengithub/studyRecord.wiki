@@ -1,3 +1,11 @@
+https://segmentfault.com/a/1190000013509330
+https://blog.csdn.net/column/details/14851.html
+https://blog.csdn.net/renfufei/article/details/54885190
+https://blog.csdn.net/renfufei/article/details/53432995
+https://blog.csdn.net/kdy527/article/details/79871839
+https://blog.csdn.net/youyou1543724847/article/details/52733325
+https://www.cnblogs.com/myna/p/7573843.html
+
 # 内存模型
 
 # jvm栈
