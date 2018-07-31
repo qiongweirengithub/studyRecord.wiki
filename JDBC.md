@@ -62,6 +62,12 @@
 ![jdbctemplate](https://github.com/qiongweirengithub/studyRecord/blob/master/JdbcTemplate.png)
 
 
+# Mybatis
+## 
+
+
+
+
 # 数据库连接池:
    ## 优点:
       跟其他的池化技术一样, 使用数据库连接池能够节省资源的创建和释放.
