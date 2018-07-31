@@ -1,5 +1,8 @@
 # 总介绍:
 ![flow](https://github.com/qiongweirengithub/studyRecord/blob/master/transactionFlow.png)
+
+[事务拦截器原理](https://blog.csdn.net/u010853261/article/details/78118619)
+
 ## 特性: 原子性, 隔离性, 一致性, 持久性.
 ## 事务必须知识:
 
