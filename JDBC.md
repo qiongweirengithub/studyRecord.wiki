@@ -63,7 +63,20 @@
 
 
 # Mybatis
-## 
+## 对象职责 : 
+```
+    sqlsessionfactory : sqlsession 工厂, 负责sqlsession的创建.
+    sqlsession : mybatis的门面, 负责与用户交互, 完成数据库的 增删改查
+    Executor : mybatis调度中心(获取Statementhandler, 获取连接, 执行Statement) 以及缓存的管理
+    Statementhandler : 处理jdbc Statement对象
+    parameterhandler : 负责对输入参数的处理
+    resultsethandler : 负责对结果的转换
+    typeHandle  : 负责数据类型的转换
+     
+    configuration :     
+    
+
+```
 
 
 
