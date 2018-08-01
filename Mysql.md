@@ -14,6 +14,9 @@ innodb: B+tree叶子节点存储的是实际数据 (主索引存储数据，辅�
 
 ```
 
+# mysql  执行过程
+[经典图片](https://www.cnblogs.com/liujiacai/p/7605612.html)
+
    2. 索引原理与优化
 [原理篇](https://blog.csdn.net/zhangliangzi/article/details/51366345)
 [原理与优化实践](https://tech.meituan.com/mysql-index.html)
