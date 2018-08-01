@@ -11,7 +11,7 @@
 3. TransactionSynchronizationManager, -> threadLocal管理事务上下文, 保证是同一个对象. 核心方法(getResource()), 存储类型(*holder)
 4. ConnectionHolder, 存储到TransactionSynchronizationManager的connection
 
-5. TransactionAwareDataSourceProxy 数据库事务连接池代理, 
+5. TransactionAwareDataSourceProxy 数据库事务连接池代理, -> 获取连接, 获取connection前增加事务的一些操作.(事务上下文,autocommit=false)
 
 6. DataSourceTransactionManager, 提供事务支持的函数, doGetTransaction, doBegin, doSuspend
 7. AbstractPlatformTransactionManager, 事务模板, getTransaction()
