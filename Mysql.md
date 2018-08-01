@@ -1,3 +1,8 @@
+
+# mysql  执行过程
+[经典图片](https://www.cnblogs.com/liujiacai/p/7605612.html)
+
+
 # 优化 : 
 [经典入门](https://tech.meituan.com/mysql-index.html)
 
@@ -13,9 +18,6 @@ myisam: B+tree叶子节点存储的是数据地址（非聚集索引）  ->   �
 innodb: B+tree叶子节点存储的是实际数据 (主索引存储数据，辅助索引存储的是主索引引用)   >   聚簇索引
 
 ```
-
-# mysql  执行过程
-[经典图片](https://www.cnblogs.com/liujiacai/p/7605612.html)
 
    2. 索引原理与优化
 [原理篇](https://blog.csdn.net/zhangliangzi/article/details/51366345)
