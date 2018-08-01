@@ -7,6 +7,12 @@
   
    1. MyISAM 与 Innodb
 [常见索引区别](https://blog.csdn.net/zhangliangzi/article/details/51379274)
+```
+myisam与innodb使用的都是B+TREE
+myisam: B+tree叶子节点存储的是数据地址（非聚集索引）  ->   非聚簇索引
+innodb: B+tree叶子节点存储的是实际数据 (主索引存储数据，辅助索引存储的是主索引引用)   >   聚簇索引
+
+```
 
    2. 索引原理与优化
 [原理篇](https://blog.csdn.net/zhangliangzi/article/details/51366345)
