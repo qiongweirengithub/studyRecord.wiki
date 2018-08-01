@@ -2,6 +2,25 @@
 # mysql  执行过程
 [经典图片](https://www.cnblogs.com/liujiacai/p/7605612.html)
 
+# 优化注意事项
+```
+     1. 非独立的列(数学运算)
+     2. 前缀索引
+     3. 多列索引和索引顺序
+     4. 索引选择性
+     5. 避免多个范围条件
+     6. 覆盖索引
+```
+# 优化分析指令
+```
+     1. explain -> sql 执行计划
+               type: system > const > eq_ref > ref > fulltext > ref_or_null > index_merge > unique_subquery > index_subquery > range > index > ALL 至少是range级别才行
+               possible_keys(可选索引)， key(实际索引)， rows(扫描行数), Extra
+
+     2. show index from table_name  ->  Cardinality,索引区分不预估值
+
+ 
+```
 
 # 优化 : 
 [经典入门](https://tech.meituan.com/mysql-index.html)
