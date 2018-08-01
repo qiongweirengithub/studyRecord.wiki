@@ -3,6 +3,23 @@
 
 [事务拦截器原理](https://blog.csdn.net/u010853261/article/details/78118619)
 
+# 我的理解
+## 关键类
+```
+1. 入口JdbcTemplate,
+2. DataSourceUtils, 使用datasource获取数据库连接 
+3. TransactionSynchronizationManager, -> threadLocal管理事务上下文, 保证是同一个对象. 核心方法(getResource()), 存储类型(*holder)
+4. ConnectionHolder, 存储到TransactionSynchronizationManager的connection
+
+5. TransactionAwareDataSourceProxy 数据库事务连接池代理, 
+
+6. DataSourceTransactionManager, 提供事务支持的函数, doGetTransaction, doBegin, doSuspend
+7. AbstractPlatformTransactionManager, 事务模板, getTransaction()
+
+
+
+```
+
 ## 特性: 原子性, 隔离性, 一致性, 持久性.
 ## 事务必须知识:
 
