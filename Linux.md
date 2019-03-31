@@ -24,3 +24,10 @@ sudo -u tomcat jstack 6836    ->   6836为
   
    rdesktop  -r clipboard:PRIMARYCLIPBOARD -r sound:local -r disk:h=/home/qunar-qw/Downloads  10.90.53.131
 
+
+系统自启动命令:
+  16.0.0  -> systemctl
+  14.0.0  -> chkconfig
+
+
+
