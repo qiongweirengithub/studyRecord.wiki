@@ -83,4 +83,9 @@ http://www.ityouknow.com/
 
 # session 原理
 
+https://blog.csdn.net/wojiaolinaaa/article/details/62424642
+
+
+https://www.cnblogs.com/package-java/p/10240921.html
+
 
