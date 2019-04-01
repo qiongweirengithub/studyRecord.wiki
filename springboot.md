@@ -91,4 +91,6 @@ https://www.cnblogs.com/package-java/p/10240921.html
 
 http://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/http/HttpSession.html
 
+https://docs.spring.io/spring-session/docs/1.3.0.RELEASE/reference/html5/
+
 
