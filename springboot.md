@@ -76,3 +76,11 @@ http://www.ityouknow.com/
 [Spring boot2.0遇到的坑](https://blog.csdn.net/qq_36752632/article/details/79497130)
 [zipbin执行jar项目（2.0不支持zipkin注释）](https://zipkin.io/pages/quickstart.html)
 [zipbin执行jar项目（2.0不支持zipkin注释）](https://windmt.com/2018/04/24/spring-cloud-12-sleuth-zipkin/)
+
+
+
+
+
+# session 原理
+
+
