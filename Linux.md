@@ -29,6 +29,14 @@ sudo -u tomcat jstack 6836    ->   6836为
   16.0.0  -> systemctl
   14.0.0  -> chkconfig
 
+
+开机执行脚本 : 
+https://www.linuxidc.com/Linux/2017-09/147166.htm
+
+开机启动服务 : 
+https://blog.csdn.net/roet80736/article/details/79645239
+
+
 程序后台运行指令:
   shell &
 
