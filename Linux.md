@@ -29,5 +29,10 @@ sudo -u tomcat jstack 6836    ->   6836为
   16.0.0  -> systemctl
   14.0.0  -> chkconfig
 
+程序后台运行指令:
+  shell &
+
+
+
 
 
