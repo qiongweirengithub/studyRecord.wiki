@@ -33,6 +33,9 @@ sudo -u tomcat jstack 6836    ->   6836为
   shell &
 
 
+kill 程序
+ps -ef|grep 'fusuma' |grep -v grep | cut -c 9-15 |xargs kill -9
+
 
 
 
