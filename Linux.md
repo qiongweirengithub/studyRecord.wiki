@@ -1,4 +1,4 @@
-top  
+``top  
 
 top -Hp pid                   ->  查询pid程序的详情
 
@@ -32,9 +32,9 @@ sudo -u tomcat jstack 6836    ->   6836为
   2. chmod +x xxx.sh 
   3. update-rc xxx.sh default 90
   3. update-rc xxx.sh remove
-[https://www.linuxidc.com/Linux/2017-09/147166.htm]
-[https://blog.csdn.net/maxuearn/article/details/79879912]
-[https://blog.csdn.net/upshi/article/details/53884770]
+[教程1](https://www.linuxidc.com/Linux/2017-09/147166.htm)
+[教程2](https://blog.csdn.net/maxuearn/article/details/79879912)
+[教程3](https://blog.csdn.net/upshi/article/details/53884770)
 
 
 
